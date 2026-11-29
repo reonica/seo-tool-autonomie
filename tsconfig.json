@@ -1,0 +1,4 @@
+{
+  "files": [],
+  "references": [{ "path": "core-engine" }, { "path": "extensions/demo-runner" }]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "SeoNomie · Vận hành nội dung SEO"
+  short_description: "Quản lý profile, job và demo SeoNomie local"
+  default_prompt: "Dùng $seonomie để kiểm tra khả năng hiện có và chạy demo local của bộ công cụ."

@@ -1,0 +1,19 @@
+# Private workspace: profiles, reports with personal source paths, runtime data.
+/private-workspace/
+/.local/
+/.seonomie/
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.pem
+*.key
+*.p12
+*.log
+node_modules/
+dist/
+coverage/
+.DS_Store

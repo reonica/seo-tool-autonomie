@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "productName": "SeoNomie",
+  "market": "VN",
+  "locale": "vi-VN",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "deliveryMode": "cms-browser",
+  "voice": "Tiếng Việt tự nhiên, rõ ý; giải thích thuật ngữ; không bịa trải nghiệm hoặc số liệu."
+}

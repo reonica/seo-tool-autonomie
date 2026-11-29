@@ -1,0 +1,14 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#", "$id": "seonomie:preset:v1",
+  "type": "object", "additionalProperties": false,
+  "required": ["schemaVersion", "productName", "market", "locale", "timezone", "deliveryMode", "voice"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "productName": { "type": "string", "minLength": 1, "maxLength": 160 },
+    "market": { "type": "string", "pattern": "^[A-Z]{2}$" },
+    "locale": { "type": "string", "minLength": 2, "maxLength": 40 },
+    "timezone": { "type": "string", "minLength": 1, "maxLength": 100 },
+    "deliveryMode": { "enum": ["cms-browser", "hosting-files", "api", "offline"] },
+    "voice": { "type": "string", "maxLength": 5000 }
+  }
+}

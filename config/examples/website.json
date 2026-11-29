@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "example",
+  "name": "Example Studio",
+  "domain": "https://example.com",
+  "markets": ["VN"],
+  "locales": ["vi-VN"],
+  "timezone": "Asia/Ho_Chi_Minh",
+  "cms": { "kind": "custom", "deliveryMode": "cms-browser" },
+  "audience": { "description": "Người mới tìm hiểu chủ đề" },
+  "editorial": { "voice": "Tiếng Việt tự nhiên, rõ ý", "prohibitedClaims": [] },
+  "seo": { "topicClusters": [], "internalLinkPolicy": "relevant-only" },
+  "media": { "providers": ["local"], "requireRights": true },
+  "publishing": { "mode": "draft", "requireApproval": true },
+  "credentialRefs": {}
+}

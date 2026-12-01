@@ -8,6 +8,32 @@ Bộ công cụ vận hành nội dung SEO local, ưu tiên thị trường Vi�
 
 Đã xây riêng `cms:cloud` và bridge CMS HTTP cho inventory, draft, media và checkpoint; đã kiểm local và nghiệm thu trên một website production thật (01/12/2026); chưa nối Cloud worker và không có quyền publish. [Cấu hình Cloud và duyệt trên điện thoại](docs/CLOUD-WORKFLOW.md), [hợp đồng/cách cài bridge](docs/connectors/CMS-HTTP.md).
 
+## Cài làm plugin Claude Code
+
+Trong Claude Code, gõ lần lượt:
+
+```text
+/plugin marketplace add reonica/seo-tool-autonomie
+/plugin install seonomie@reonica-seonomie
+```
+
+Plugin gồm 6 skill trong [`skills/`](skills):
+
+| Skill | Dùng khi |
+| --- | --- |
+| [`seonomie`](skills/seonomie/SKILL.md) | Lối vào: điều phối order từ một từ khóa, ba điểm duyệt, lệnh CLI |
+| [`seonomie-keyword-review`](skills/seonomie-keyword-review/SKILL.md) | Rà intent, bài đã có, trùng chủ đề, cluster, rồi trả phương án để quyết định |
+| [`seonomie-editorial`](skills/seonomie-editorial/SKILL.md) | Viết và biên tập bài tiếng Việt, kiểm bằng `audit:content` |
+| [`seonomie-media`](skills/seonomie-media/SKILL.md) | Chọn ảnh, tên/alt/caption, nguồn và quyền ảnh |
+| [`seonomie-presentation`](skills/seonomie-presentation/SKILL.md) | Kiểm trang render desktop/mobile, `audit:presentation` |
+| [`seonomie-cms-bridge`](skills/seonomie-cms-bridge/SKILL.md) | Cài, nghiệm thu và dùng bridge CMS (nháp, ảnh, checkpoint) |
+
+**Chỉ dùng một skill:** chép thư mục skill đó, ví dụ `skills/seonomie-editorial/`, vào `~/.claude/skills/` (dùng cho mọi dự án) hoặc `.claude/skills/` của một dự án. Skill `seonomie` gọi các skill còn lại, nên muốn chạy cả quy trình thì cài cả plugin.
+
+**Codex:** mở repo này, Codex đọc `.agents/skills/seonomie` và được chuyển sang `skills/`.
+
+Plugin chỉ chứa hướng dẫn cho agent. Các lệnh `audit:content`, `audit:presentation`, `cms:cloud` và CLI cần bản clone repo đã build (mục dưới). Mỗi website cần cài bridge và token riêng; dữ liệu, credential và thư viện ảnh nằm ngoài repo.
+
 ## Chạy thử
 
 Cần Node.js **24.22.1**, npm; không cần credentials production.
@@ -61,4 +87,4 @@ npm run check:source
 
 [AGENTS.md](AGENTS.md), [Contributing](CONTRIBUTING.md), [Security](SECURITY.md), [Changelog](CHANGELOG.md).
 
-Giấy phép phân phối cuối cùng chưa được chọn. Dependencies giữ giấy phép riêng; public source không đồng nghĩa đã cấp quyền phân phối mọi phần theo MIT/Apache.
+Phát hành theo [giấy phép MIT](LICENSE). Dependencies giữ giấy phép riêng của chúng.

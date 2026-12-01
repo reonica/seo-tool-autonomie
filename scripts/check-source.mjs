@@ -2,8 +2,8 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url));
-const allowedDirs = new Set(['.agents', '.github', 'config', 'core-engine', 'extensions', 'scripts', 'tests', 'docs']);
-const allowedFiles = new Set(['README.md', 'AGENTS.md', 'CHANGELOG.md', 'SECURITY.md', 'CONTRIBUTING.md', '.gitignore', '.env.example',
+const allowedDirs = new Set(['.agents', '.claude-plugin', '.github', 'skills', 'config', 'core-engine', 'extensions', 'scripts', 'tests', 'docs']);
+const allowedFiles = new Set(['README.md', 'LICENSE', 'AGENTS.md', 'CHANGELOG.md', 'SECURITY.md', 'CONTRIBUTING.md', '.gitignore', '.env.example',
   '.nvmrc', 'package.json', 'package-lock.json', 'tsconfig.json', 'tsconfig.base.json', 'project_handover.md']);
 const excluded = new Set(['node_modules', 'dist', 'coverage', 'private-workspace', '.git']);
 const files = [];

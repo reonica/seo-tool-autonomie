@@ -1,0 +1,25 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "reonica-seonomie",
+  "owner": {
+    "name": "Reonica"
+  },
+  "metadata": {
+    "description": "SeoNomie — bộ skill vận hành nội dung SEO tiếng Việt."
+  },
+  "plugins": [
+    {
+      "name": "seonomie",
+      "source": "./",
+      "description": "6 skill: seonomie (điều phối), seonomie-keyword-review, seonomie-editorial, seonomie-media, seonomie-presentation, seonomie-cms-bridge.",
+      "version": "0.2.0",
+      "author": {
+        "name": "Reonica"
+      },
+      "license": "MIT",
+      "category": "marketing",
+      "homepage": "https://github.com/reonica/seo-tool-autonomie",
+      "keywords": ["seo", "vietnamese", "content", "cms"]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "seonomie",
+  "version": "0.2.0",
+  "description": "SeoNomie: quy trình nội dung SEO tiếng Việt từ một từ khóa — rà chiến lược, biên tập, ảnh, kiểm trình bày và lưu nháp CMS qua bridge HTTP, với ba điểm duyệt của người dùng.",
+  "author": {
+    "name": "Reonica",
+    "url": "https://github.com/reonica"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/reonica/seo-tool-autonomie",
+  "repository": "https://github.com/reonica/seo-tool-autonomie",
+  "keywords": ["seo", "vietnamese", "content", "editorial", "cms", "topic-cluster", "media"]
+}

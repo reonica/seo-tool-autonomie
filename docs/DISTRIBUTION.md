@@ -17,7 +17,7 @@ Public/private là lựa chọn visibility riêng. Public phù hợp mục tiêu
 | Skill generic đã tách website/brand/private sources | Skill có thông tin thương hiệu, tài liệu hoặc tác giả riêng |
 | Installation/demo/docs không dùng dữ liệu khách thật | Báo cáo khảo sát có absolute paths và thông tin dự án của chủ sở hữu |
 
-`.gitignore` là lớp tiện ích, không phải cơ chế chống rò rỉ đầy đủ: file đã tracked hoặc force-add vẫn có thể vào Git. Release phải dùng allowlist, secret scan và kiểm nội dung thực tế. Discovery không tạo license hoặc public repo. Sau khi kế hoạch được duyệt, người dùng đã cho phép tạo repo riêng; giấy phép phân phối cuối vẫn chưa được chọn.
+`.gitignore` là lớp tiện ích, không phải cơ chế chống rò rỉ đầy đủ: file đã tracked hoặc force-add vẫn có thể vào Git. Release phải dùng allowlist, secret scan và kiểm nội dung thực tế. Discovery không tạo license hoặc public repo. Sau khi kế hoạch được duyệt, người dùng đã cho phép tạo repo riêng; giấy phép đã chốt là MIT.
 
 ## Các phương án license cần người dùng chọn
 
@@ -30,7 +30,7 @@ Public/private là lựa chọn visibility riêng. Public phù hợp mục tiêu
 | Proprietary commercial | Giữ quyền phân phối, thu phí license/sản phẩm | Cần điều khoản sản phẩm và chuỗi quyền sở hữu; không thay license của thành phần bên thứ ba |
 | Dual licensing | Cung cấp lựa chọn cộng đồng và thương mại | Chỉ có thể cấp các quyền mình sở hữu/được phép cấp; contributor terms và license tương thích cần rà trước phát hành |
 
-Chưa chọn một phương án cuối. MIT/Apache là hai ứng viên dễ cân nhắc cho core dùng chung; quyết định phụ thuộc mô hình thương mại và quyền của nguồn được tái dùng. Repo public không tự cấp mọi quyền tái phân phối; giấy phép lưu trong một thư mục khác không tự được suy rộng sang toàn bộ skill.
+**Đã chọn MIT ngày 01/12/2026** cho toàn repo (file `LICENSE`). Dependencies và thành phần bên thứ ba giữ giấy phép riêng; rà quyền trước khi đưa thêm nguồn tái dùng vào repo. Repo public không tự cấp mọi quyền tái phân phối; giấy phép lưu trong một thư mục khác không tự được suy rộng sang toàn bộ skill.
 
 ## License review trước đóng gói
 

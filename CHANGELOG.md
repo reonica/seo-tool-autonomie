@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Claude Code plugin: `.claude-plugin/` marketplace + six skills in `skills/` (seonomie, keyword-review, editorial, media, presentation, cms-bridge); Codex entry now routes to `skills/`.
+- Released under the MIT License.
 - Bridge fix: `sn_operation` uses `PDO::beginTransaction()`/`commit()` so CMSStore sees the open transaction on PHP 8.3 (exec('BEGIN') is invisible to `inTransaction()` before PHP 8.4). First production acceptance passed for auth, inventory, draft replay/conflict, media upload and checkpoint CAS.
 - CMS HTTP client/CLI and disabled-by-default PHP bridge for inventory, draft-only saves, contextual media filenames, operation reconciliation and versioned private checkpoints; no publish permission.
 - Site taxonomy preflight caps posts at five tags, reuses existing labels and flags new/duplicate tags; cloud/mobile setup and approval workflow documented.

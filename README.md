@@ -17,7 +17,7 @@ Trong Claude Code, gõ lần lượt:
 /plugin install seonomie@reonica-seonomie
 ```
 
-Plugin gồm 9 skill trong [`skills/`](skills). **Mỗi skill dùng riêng được**, chỉ cần từ khóa hoặc nội dung người dùng đưa; khi cài cả bộ, các skill nối với nhau qua file kết quả chung.
+Plugin gồm 10 skill trong [`skills/`](skills). **Mỗi skill dùng riêng được**, chỉ cần từ khóa hoặc nội dung người dùng đưa; khi cài cả bộ, các skill nối với nhau qua file kết quả chung.
 
 | Skill | Dùng khi | Đầu vào tối thiểu |
 | --- | --- | --- |
@@ -27,13 +27,14 @@ Plugin gồm 9 skill trong [`skills/`](skills). **Mỗi skill dùng riêng đư�
 | [`seonomie-content-write`](skills/seonomie-content-write/SKILL.md) | Lập brief và viết bài theo chuẩn, tự kiểm số liệu | Từ khóa hoặc brief |
 | [`seonomie-onpage-audit`](skills/seonomie-onpage-audit/SKILL.md) | Rà on-page một trang: title, meta, heading, từ khóa, link, ảnh, index | URL hoặc HTML |
 | [`seonomie-content-audit`](skills/seonomie-content-audit/SKILL.md) | Chấm chất lượng bài có sẵn, quyết định giữ/cập nhật/gộp/viết lại, kế hoạch sửa | URL, bài dán vào hoặc danh sách bài |
+| [`seonomie-offpage`](skills/seonomie-offpage/SKILL.md) | Kế hoạch off-page, backlink, lan tỏa nội dung, mẫu thư tiếp cận | Domain hoặc kế hoạch nội dung |
 | [`seonomie-media`](skills/seonomie-media/SKILL.md) | Chọn ảnh, tên/alt/caption, nguồn và quyền ảnh | Chủ đề bài |
 | [`seonomie-publish`](skills/seonomie-publish/SKILL.md) | Xuất gói file để dán vào CMS, lưu nháp qua CMS hoặc bridge, cài bridge | Bài viết |
 | [`seonomie-presentation`](skills/seonomie-presentation/SKILL.md) | Kiểm bài hiển thị đúng trên website so với bài mẫu | URL bài |
 
 Không cần là chủ website: skill tự hạ về mức truy cập người dùng có (từ khóa → URL công khai → tài khoản CMS → hosting) và nói rõ phần người dùng tự làm. Chuẩn biên tập mặc định (1.500 từ, H2 La Mã, mật độ 0,5%…) áp dụng ngay; muốn đổi thì nói với skill, thay đổi được ghi vào hồ sơ website.
 
-Technical SEO, off-page và backlink: dùng bộ [`claude-seo`](https://github.com/reonica/claude-seo).
+**Số liệu và kỹ thuật:** skill chạy được khi không có số liệu (chỉ phân tích định tính, nói rõ). Khi có Search Console, Keyword Planner hay file xuất từ công cụ SEO, skill dùng và ghi nguồn. Phân tích hồ sơ backlink, dữ liệu Search Console qua API, volume/SERP trực tiếp và technical SEO do bộ [`claude-seo`](https://github.com/reonica/claude-seo) làm; mỗi skill có `references/claude-seo.md` nói khi nào chuyển sang. Lệnh `npm run data:gsc-overlap -- <query-page.csv>` liệt kê truy vấn có nhiều trang cùng hiển thị (ứng viên trùng chủ đề).
 
 **Chỉ dùng một skill:** chép thư mục skill đó, ví dụ `skills/seonomie-content-write/`, vào `~/.claude/skills/` (dùng cho mọi dự án) hoặc `.claude/skills/` của một dự án. Mỗi thư mục đã có sẵn `references/` nên chạy được một mình.
 

@@ -11,8 +11,8 @@
     {
       "name": "seonomie",
       "source": "./",
-      "description": "9 skill dùng riêng hoặc ghép thành quy trình: seonomie (dẫn đường), seonomie-seo-plan, seonomie-keyword-research, seonomie-content-write, seonomie-onpage-audit, seonomie-content-audit, seonomie-media, seonomie-publish, seonomie-presentation.",
-      "version": "0.4.0",
+      "description": "10 skill dùng riêng hoặc ghép thành quy trình: seonomie (dẫn đường), seonomie-seo-plan, seonomie-keyword-research, seonomie-content-write, seonomie-onpage-audit, seonomie-content-audit, seonomie-offpage, seonomie-media, seonomie-publish, seonomie-presentation. Số liệu và technical SEO phối hợp với claude-seo.",
+      "version": "0.5.0",
       "author": {
         "name": "Reonica"
       },

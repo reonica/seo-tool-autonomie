@@ -8,7 +8,7 @@ Phần đầu chung:
 
 ```yaml
 ---
-artifact: <loại>            # keyword-report | content-plan | content-brief | draft | media-manifest | publish-package | page-check | onpage-audit | content-audit | site-profile
+artifact: <loại>            # keyword-report | content-plan | content-brief | draft | media-manifest | publish-package | page-check | onpage-audit | content-audit | offpage-plan | data-snapshot | site-profile
 version: 1                  # tăng khi sửa
 site: example.com           # bỏ trống nếu chưa có website
 keyword: <từ khóa chính>
@@ -34,6 +34,8 @@ source: seonomie-keyword-research   # skill hoặc "manual"
 | `content-plan` | `seonomie-seo-plan` | Mục tiêu, pillar/cluster, danh sách bài (mới/cập nhật/gộp), ưu tiên, lịch, sơ đồ internal link | `keyword-research`, `content-write`, `content-audit` |
 | `onpage-audit` | `seonomie-onpage-audit` | Kết quả từng hạng mục on-page của một URL, mức ưu tiên, cách sửa | `content-write`, `publish` |
 | `content-audit` | `seonomie-content-audit` | Chấm nội dung một bài hoặc danh sách bài, quyết định giữ/cập nhật/gộp/viết lại/bỏ, kế hoạch sửa | `content-write`, `content-plan` |
+| `offpage-plan` | `seonomie-offpage` | Tài sản đáng được trỏ link, nhóm nơi đặt link, kênh lan tỏa, mẫu tiếp cận, bảng theo dõi | Người dùng thực hiện |
+| `data-snapshot` | Bất kỳ skill khi nhận số liệu (file người dùng, claude-seo) | Nguồn, khoảng thời gian, ngày lấy, phạm vi, bảng số liệu hoặc đường dẫn file | Mọi skill cần số liệu |
 
 ## site-profile
 

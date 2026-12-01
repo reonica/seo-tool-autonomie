@@ -7,3 +7,4 @@ export * from './state/store.js';
 export * from './orchestrator/index.js';
 export * from './editorial/index.js';
 export * from './editorial/presentation.js';
+export * from './data/gsc.js';

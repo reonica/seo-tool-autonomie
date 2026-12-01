@@ -25,4 +25,4 @@ Xuất bản luôn do người có quyền thực hiện trong CMS, sau khi duy�
 
 ## Ngoài phạm vi SeoNomie
 
-Technical SEO (tốc độ, Core Web Vitals, sitemap, schema, hreflang), off-page và backlink: dùng bộ skill `claude-seo` (https://github.com/reonica/claude-seo). SeoNomie tập trung vào nội dung tiếng Việt: nghiên cứu, kế hoạch, viết, audit nội dung và đưa bài lên CMS.
+Technical SEO (tốc độ, Core Web Vitals, sitemap, schema, hreflang) và phân tích số liệu backlink: dùng bộ skill `claude-seo` (https://github.com/reonica/claude-seo), xem `claude-seo.md`. SeoNomie tập trung vào nội dung tiếng Việt: kế hoạch, nghiên cứu, viết, audit nội dung, đưa bài lên CMS và kế hoạch off-page xoay quanh nội dung.

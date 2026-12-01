@@ -16,7 +16,7 @@ metadata:
 
 # Rà on-page một trang
 
-Kết quả là `onpage-audit` (mẫu ở `references/artifacts.md`). Ngưỡng biên tập lấy từ `references/editorial-standard.md` hoặc `site-profile` nếu website đã đổi chuẩn. Skill này xem **các yếu tố trên trang**; chất lượng và giá trị nội dung thuộc `seonomie-content-audit`. Tốc độ, Core Web Vitals, crawl, schema chuyên sâu thuộc bộ `claude-seo`.
+Kết quả là `onpage-audit` (mẫu ở `references/artifacts.md`). Ngưỡng biên tập lấy từ `references/editorial-standard.md` hoặc `site-profile` nếu website đã đổi chuẩn. Skill này xem **các yếu tố trên trang**; chất lượng và giá trị nội dung thuộc `seonomie-content-audit`. Tốc độ, Core Web Vitals, crawl, schema chuyên sâu thuộc bộ `claude-seo`: `seo-technical`, `seo-schema`, `seo-google` (xem `references/claude-seo.md`).
 
 ## Đầu vào — dùng cái nào có
 

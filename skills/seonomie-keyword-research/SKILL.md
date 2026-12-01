@@ -25,10 +25,11 @@ Kết quả là **báo cáo để người dùng quyết định**, không phả
 | Chỉ từ khóa (mức 0) | Phân tích intent, câu hỏi, bản đồ ngữ nghĩa từ kết quả tìm kiếm quan sát được và kiến thức chủ đề; phần "bài đã có" ghi là chưa kiểm |
 | + domain công khai (mức 1) | Đọc sitemap, trang danh mục, tìm `site:` để liệt kê bài liên quan; đọc nội dung bài có khả năng trùng |
 | + inventory CMS (mức 2) | Thêm nháp, bài hẹn giờ; đọc inventory qua bridge theo skill `seonomie-publish` |
-| + Search Console | Dùng dữ liệu query → URL để kết luận cạnh tranh thật |
+| + Search Console | Dùng dữ liệu query → URL để kết luận cạnh tranh thật; bảng truy vấn–trang chạy `data:gsc-overlap` để tìm trùng |
+| + volume, độ khó, SERP | Từ Keyword Planner, file người dùng xuất, hoặc `seo-dataforseo` của claude-seo; ghi nguồn và ngày |
 | + `site-profile` | Lấy ngôn ngữ, người đọc, chủ đề chính của website |
 
-Mức truy cập: `references/access-levels.md`. Không có dữ liệu thì ghi "chưa có", không suy đoán.
+Mức truy cập: `references/access-levels.md`. Nguồn dữ liệu: `references/data-sources.md`; phần cần claude-seo: `references/claude-seo.md`. Không có dữ liệu thì ghi "chưa có", không suy đoán.
 
 ## Nội dung báo cáo
 

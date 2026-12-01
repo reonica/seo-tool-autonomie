@@ -3,7 +3,7 @@ name: seonomie
 description: >-
   Lối vào của bộ SeoNomie cho nội dung SEO tiếng Việt. Hỏi người dùng muốn làm
   gì rồi chọn skill phù hợp (kế hoạch nội dung, nghiên cứu từ khóa, viết bài,
-  audit on-page/nội dung, ảnh, đưa bài lên CMS, kiểm trang), hoặc chạy trọn quy
+  audit on-page/nội dung, off-page, ảnh, đưa bài lên CMS, kiểm trang), hoặc chạy trọn quy
   trình từ một từ khóa với ba điểm duyệt. Dùng
   khi người dùng mới chưa biết bắt đầu từ đâu, giao một từ khóa và muốn làm từ
   đầu đến cuối, hoặc hỏi bộ SeoNomie làm được gì.
@@ -22,13 +22,16 @@ Tài liệu đi kèm trong thư mục `references/` của skill này:
 - `access-levels.md`: mức truy cập 0–3 và kênh đăng bài.
 - `artifacts.md`: mẫu file kết quả dùng chung.
 - `editorial-standard.md`: chuẩn biên tập mặc định.
+- `data-sources.md`: nguồn số liệu và cách đưa vào.
+- `claude-seo.md`: khi nào chuyển sang bộ claude-seo.
 
 ## 1. Hiểu người dùng cần gì
 
-Nếu người dùng chưa nói rõ, hỏi **một câu**: muốn lên kế hoạch nội dung, nghiên cứu từ khóa, viết bài mới, rà on-page một trang, audit chất lượng bài cũ, chuẩn bị ảnh, đưa bài lên website, kiểm bài trên website, hay làm trọn từ một từ khóa? Kèm một dòng giải thích cho từng lựa chọn, lấy từ `skill-map.md`.
+Nếu người dùng chưa nói rõ, hỏi **một câu**: muốn lên kế hoạch nội dung, nghiên cứu từ khóa, viết bài mới, rà on-page một trang, audit chất lượng bài cũ, lên kế hoạch off-page/backlink, chuẩn bị ảnh, đưa bài lên website, kiểm bài trên website, hay làm trọn từ một từ khóa? Kèm một dòng giải thích cho từng lựa chọn, lấy từ `skill-map.md`.
 
 - Một việc cụ thể → chuyển sang đúng skill đó, nói rõ tên skill để lần sau người dùng gọi thẳng. Chạy xong skill đó thì **dừng**, chỉ gợi ý bước tiếp theo.
-- Technical SEO, off-page, backlink → nói đây là phần của bộ `claude-seo`, gợi ý skill tương ứng bên đó.
+- Off-page, backlink → `seonomie-offpage` lập kế hoạch; phân tích số liệu backlink, technical SEO, Search Console → bộ `claude-seo` (`references/claude-seo.md`).
+- Có số liệu (Search Console, Keyword Planner, file xuất) → đưa vào skill cần dùng theo `references/data-sources.md`.
 - Trọn quy trình → mục 3.
 
 Skill con chưa được cài thì làm theo tóm tắt trong `skill-map.md` và chuẩn trong `editorial-standard.md`, đồng thời báo người dùng cài thêm skill đó.

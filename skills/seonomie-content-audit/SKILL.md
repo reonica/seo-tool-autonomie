@@ -29,7 +29,7 @@ Kết quả là `content-audit` (mẫu ở `references/artifacts.md`). Chuẩn b
 | Search Console / analytics | Đánh giá theo hiệu quả thật (hiển thị, click, xu hướng) |
 | `site-profile` | Chuẩn đã đổi, người đọc của website |
 
-Mức truy cập: `references/access-levels.md`.
+Mức truy cập: `references/access-levels.md`. Nguồn dữ liệu: `references/data-sources.md`; bảng truy vấn–trang của Search Console chạy `data:gsc-overlap` để tìm ứng viên trùng. Lớp kiểm E-E-A-T và cụm từ máy viết: `seo-content` của claude-seo (`references/claude-seo.md`).
 
 ## Bảng chấm
 

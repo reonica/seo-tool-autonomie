@@ -30,7 +30,7 @@ Kết quả là `content-plan` (mẫu ở `references/artifacts.md`): một kế
 | + Search Console / analytics | Ưu tiên theo dữ liệu thật (trang có hiển thị nhưng ít click, truy vấn chưa có trang phù hợp) |
 | + `site-profile` | Ngôn ngữ, người đọc, năng lực viết (số bài/tuần) |
 
-Mức truy cập: `references/access-levels.md`. Thiếu mục tiêu hoặc năng lực viết thì hỏi một lần; người dùng không trả lời thì giả định hợp lý và ghi rõ giả định.
+Mức truy cập: `references/access-levels.md`. Nguồn dữ liệu: `references/data-sources.md`. Gom cụm theo SERP (`seo-cluster`) hoặc kế hoạch kỹ thuật/kiến trúc site (`seo-plan`) thuộc claude-seo: `references/claude-seo.md`. Thiếu mục tiêu hoặc năng lực viết thì hỏi một lần; người dùng không trả lời thì giả định hợp lý và ghi rõ giả định.
 
 ## Quy trình
 

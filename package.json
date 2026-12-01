@@ -16,6 +16,7 @@
     "audit:content": "node scripts/audit-content.mjs",
     "audit:presentation": "node scripts/audit-presentation.mjs",
     "cms:cloud": "node scripts/cms-cloud.mjs",
+    "data:gsc-overlap": "node scripts/gsc-overlap.mjs",
     "test:cms-php": "php tests/fixtures/bridge-contract.php && php -l extensions/cms-http/php/seonomie.php",
     "check:source": "node scripts/check-source.mjs",
     "skills:sync": "node scripts/sync-skill-references.mjs",

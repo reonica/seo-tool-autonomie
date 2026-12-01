@@ -9,11 +9,14 @@ Mỗi skill dùng được một mình. Khi cài cả bộ, chúng nối với n
 | Chọn và đặt tên ảnh, ghi nguồn | `seonomie-media` | Chủ đề bài hoặc `draft` | `media-manifest` |
 | Đưa bài lên website (file, CMS, bridge) | `seonomie-publish` | `draft` hoặc bài có sẵn | `publish-package` |
 | Kiểm bài hiển thị đúng trên website | `seonomie-presentation` | URL bài nháp/đã đăng + URL bài mẫu | `page-check` |
+| Lên kế hoạch nội dung SEO, lộ trình cluster cho website/chủ đề | `seonomie-seo-plan` | Chủ đề hoặc domain + mục tiêu | `content-plan` |
+| Rà on-page một URL (title, meta, heading, từ khóa, link, ảnh) | `seonomie-onpage-audit` | URL hoặc HTML dán vào | `onpage-audit` |
+| Chấm chất lượng bài có sẵn, quyết định cập nhật/gộp/viết lại | `seonomie-content-audit` | URL, bài dán vào, hoặc danh sách bài | `content-audit` |
 | Làm trọn quy trình từ một từ khóa | `seonomie` | Từ khóa + website | Tất cả các file trên |
 
-Sẽ thêm ở đợt sau: `seonomie-seo-plan` (lộ trình nội dung, cluster), `seonomie-onpage-audit` (rà on-page một URL), `seonomie-content-audit` (chấm và đề xuất sửa bài có sẵn).
+Phân biệt hai skill audit: `seonomie-onpage-audit` xem các yếu tố trên trang (thẻ, heading, từ khóa, link, ảnh); `seonomie-content-audit` xem chất lượng và giá trị nội dung (đúng intent, đủ ý, còn đúng không, trùng bài khác) và ra quyết định cho bài. Rà một bài kỹ thì chạy cả hai.
 
-Technical SEO, off-page, backlink: bộ `claude-seo`.
+Technical SEO (tốc độ, crawl, schema chuyên sâu), off-page, backlink, kế hoạch SEO tổng thể ngoài nội dung: bộ `claude-seo`.
 
 ## Ba điểm duyệt khi chạy trọn quy trình
 

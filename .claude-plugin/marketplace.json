@@ -11,8 +11,8 @@
     {
       "name": "seonomie",
       "source": "./",
-      "description": "6 skill dùng riêng hoặc ghép thành quy trình: seonomie (dẫn đường), seonomie-keyword-research, seonomie-content-write, seonomie-media, seonomie-publish, seonomie-presentation.",
-      "version": "0.3.0",
+      "description": "9 skill dùng riêng hoặc ghép thành quy trình: seonomie (dẫn đường), seonomie-seo-plan, seonomie-keyword-research, seonomie-content-write, seonomie-onpage-audit, seonomie-content-audit, seonomie-media, seonomie-publish, seonomie-presentation.",
+      "version": "0.4.0",
       "author": {
         "name": "Reonica"
       },

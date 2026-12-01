@@ -2,8 +2,9 @@
 name: seonomie
 description: >-
   Lối vào của bộ SeoNomie cho nội dung SEO tiếng Việt. Hỏi người dùng muốn làm
-  gì rồi chọn skill phù hợp (nghiên cứu từ khóa, viết bài, ảnh, đưa bài lên CMS,
-  kiểm trang), hoặc chạy trọn quy trình từ một từ khóa với ba điểm duyệt. Dùng
+  gì rồi chọn skill phù hợp (kế hoạch nội dung, nghiên cứu từ khóa, viết bài,
+  audit on-page/nội dung, ảnh, đưa bài lên CMS, kiểm trang), hoặc chạy trọn quy
+  trình từ một từ khóa với ba điểm duyệt. Dùng
   khi người dùng mới chưa biết bắt đầu từ đâu, giao một từ khóa và muốn làm từ
   đầu đến cuối, hoặc hỏi bộ SeoNomie làm được gì.
 user-invocable: true
@@ -24,7 +25,7 @@ Tài liệu đi kèm trong thư mục `references/` của skill này:
 
 ## 1. Hiểu người dùng cần gì
 
-Nếu người dùng chưa nói rõ, hỏi **một câu**: muốn nghiên cứu từ khóa, viết bài mới, chuẩn bị ảnh, đưa bài lên website, kiểm bài trên website, hay làm trọn từ một từ khóa? Kèm một dòng giải thích cho từng lựa chọn, lấy từ `skill-map.md`.
+Nếu người dùng chưa nói rõ, hỏi **một câu**: muốn lên kế hoạch nội dung, nghiên cứu từ khóa, viết bài mới, rà on-page một trang, audit chất lượng bài cũ, chuẩn bị ảnh, đưa bài lên website, kiểm bài trên website, hay làm trọn từ một từ khóa? Kèm một dòng giải thích cho từng lựa chọn, lấy từ `skill-map.md`.
 
 - Một việc cụ thể → chuyển sang đúng skill đó, nói rõ tên skill để lần sau người dùng gọi thẳng. Chạy xong skill đó thì **dừng**, chỉ gợi ý bước tiếp theo.
 - Technical SEO, off-page, backlink → nói đây là phần của bộ `claude-seo`, gợi ý skill tương ứng bên đó.

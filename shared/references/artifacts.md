@@ -6,7 +6,7 @@ Phần đầu chung:
 
 ```yaml
 ---
-artifact: <loại>            # keyword-report | content-plan | content-brief | draft | media-manifest | publish-package | page-check | site-profile
+artifact: <loại>            # keyword-report | content-plan | content-brief | draft | media-manifest | publish-package | page-check | onpage-audit | content-audit | site-profile
 version: 1                  # tăng khi sửa
 site: example.com           # bỏ trống nếu chưa có website
 keyword: <từ khóa chính>
@@ -29,8 +29,9 @@ source: seonomie-keyword-research   # skill hoặc "manual"
 | `media-manifest` | `seonomie-media` | Mỗi ảnh: vai trò, file hoặc URL, tên/alt/caption, nguồn, giấy phép, chế độ phân phối | `publish` |
 | `publish-package` | `seonomie-publish` | `content.html`, metadata, danh sách ảnh, kênh đăng, receipt sau khi lưu | `page-check` |
 | `page-check` | `seonomie-presentation` | Evidence desktop/mobile, component, lỗi, kết luận | Người dùng duyệt xuất bản |
-
-`content-plan` (lộ trình, cluster nhiều bài) do skill `seonomie-seo-plan` tạo ở đợt sau; trước đó `keyword-report` chứa phần phương án cluster.
+| `content-plan` | `seonomie-seo-plan` | Mục tiêu, pillar/cluster, danh sách bài (mới/cập nhật/gộp), ưu tiên, lịch, sơ đồ internal link | `keyword-research`, `content-write`, `content-audit` |
+| `onpage-audit` | `seonomie-onpage-audit` | Kết quả từng hạng mục on-page của một URL, mức ưu tiên, cách sửa | `content-write`, `publish` |
+| `content-audit` | `seonomie-content-audit` | Chấm nội dung một bài hoặc danh sách bài, quyết định giữ/cập nhật/gộp/viết lại/bỏ, kế hoạch sửa | `content-write`, `content-plan` |
 
 ## site-profile
 

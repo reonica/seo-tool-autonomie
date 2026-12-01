@@ -18,7 +18,7 @@ function frontmatter(text) {
 }
 
 test('every skill has valid frontmatter whose name matches its folder', () => {
-  assert.ok(skills.length >= 6);
+  assert.ok(skills.length >= 9);
   for (const skill of skills) {
     const fm = frontmatter(readFileSync(join(skillsDir, skill, 'SKILL.md'), 'utf8'));
     assert.equal(fm.match(/^name: (.+)$/m)?.[1], skill);
@@ -43,7 +43,7 @@ test('copied references match shared sources', () => {
 
 test('skills referenced by name exist in the bundle', () => {
   const known = new Set(skills);
-  const planned = new Set(['seonomie-seo-plan', 'seonomie-onpage-audit', 'seonomie-content-audit']);
+  const planned = new Set();
   for (const skill of skills) {
     for (const file of [join(skillsDir, skill, 'SKILL.md'), ...shared.map(n => join(skillsDir, skill, 'references', n))]) {
       for (const m of readFileSync(file, 'utf8').matchAll(/`(seonomie(?:-[a-z]+)+)`/g)) {

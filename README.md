@@ -17,13 +17,16 @@ Trong Claude Code, gõ lần lượt:
 /plugin install seonomie@reonica-seonomie
 ```
 
-Plugin gồm 6 skill trong [`skills/`](skills). **Mỗi skill dùng riêng được**, chỉ cần từ khóa hoặc nội dung người dùng đưa; khi cài cả bộ, các skill nối với nhau qua file kết quả chung.
+Plugin gồm 9 skill trong [`skills/`](skills). **Mỗi skill dùng riêng được**, chỉ cần từ khóa hoặc nội dung người dùng đưa; khi cài cả bộ, các skill nối với nhau qua file kết quả chung.
 
 | Skill | Dùng khi | Đầu vào tối thiểu |
 | --- | --- | --- |
 | [`seonomie`](skills/seonomie/SKILL.md) | Chưa biết bắt đầu từ đâu, hoặc muốn làm trọn từ một từ khóa (ba điểm duyệt) | Việc muốn làm |
+| [`seonomie-seo-plan`](skills/seonomie-seo-plan/SKILL.md) | Lên kế hoạch nội dung, lộ trình cluster, lịch đăng, sơ đồ internal link | Chủ đề hoặc domain + mục tiêu |
 | [`seonomie-keyword-research`](skills/seonomie-keyword-research/SKILL.md) | Nghiên cứu từ khóa, xem trùng bài nào, có nên xây cluster | Từ khóa |
 | [`seonomie-content-write`](skills/seonomie-content-write/SKILL.md) | Lập brief và viết bài theo chuẩn, tự kiểm số liệu | Từ khóa hoặc brief |
+| [`seonomie-onpage-audit`](skills/seonomie-onpage-audit/SKILL.md) | Rà on-page một trang: title, meta, heading, từ khóa, link, ảnh, index | URL hoặc HTML |
+| [`seonomie-content-audit`](skills/seonomie-content-audit/SKILL.md) | Chấm chất lượng bài có sẵn, quyết định giữ/cập nhật/gộp/viết lại, kế hoạch sửa | URL, bài dán vào hoặc danh sách bài |
 | [`seonomie-media`](skills/seonomie-media/SKILL.md) | Chọn ảnh, tên/alt/caption, nguồn và quyền ảnh | Chủ đề bài |
 | [`seonomie-publish`](skills/seonomie-publish/SKILL.md) | Xuất gói file để dán vào CMS, lưu nháp qua CMS hoặc bridge, cài bridge | Bài viết |
 | [`seonomie-presentation`](skills/seonomie-presentation/SKILL.md) | Kiểm bài hiển thị đúng trên website so với bài mẫu | URL bài |

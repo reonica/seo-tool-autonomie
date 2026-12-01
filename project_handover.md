@@ -23,6 +23,14 @@ Các quyết định sau của người dùng có ưu tiên cao hơn đề xuấ
 
 Toàn bộ tài liệu gốc được giữ dưới đây để truy nguyên yêu cầu; các cập nhật trên và báo cáo discovery điều chỉnh phần đề xuất ban đầu.
 
+**Bổ sung workflow ngày 29/11/2026:** keyword intake phải có đánh giá khả năng xây cluster và nội dung hiện có. Với website bật strategy review, gửi báo cáo intent/overlap/cluster/URL ownership để người dùng cùng kiểm và quyết định trước brief, layout và writing; không tự chọn tạo hàng loạt bài mới. Phê duyệt chiến lược không tự cấp quyền sửa hoặc publish lên website.
+
+**Bổ sung biên tập và media ngày 29/11/2026:** nội dung tối thiểu 1.500 từ theo cách đếm công bố; chuốt tiếng Việt bằng skill phù hợp; H2 La Mã, H3 số tự nhiên, H4 chữ cái, tối đa H4; có kết luận trước FAQ. Mật độ mục tiêu theo số lần xuất hiện cụm từ: chính 0,5%, tổng phụ 0,5%; phân bổ và bôi đậm từ khóa ở nội dung hiển thị, alt dùng văn bản thuần. Mỗi bài tối đa 3 ảnh (1 thumbnail, 2 nội dung). Xem [quy ước biên tập](docs/CONTENT-EDITORIAL-STANDARDS.md).
+
+**Vị trí dữ liệu ảnh:** người sử dụng chọn thư viện chung ngoài thư mục tool, thư viện riêng theo dự án và thư mục ảnh cho bài trước khi upload. Tool chỉ lưu/tham chiếu cấu hình riêng; không đóng gói ảnh thật, catalog hoặc đường dẫn cá nhân vào sản phẩm. Ưu tiên nguồn local/Photos được cấp quyền; ảnh xuất từ Photos dùng qua local provider, connector Photos trực tiếp còn cần xây. Xem [hướng dẫn chọn vị trí lưu ảnh](docs/MEDIA-STORAGE.md).
+
+**Điều chỉnh sau review bài đầu tiên:** title/heading không thêm bold thủ công; font/size/weight/line-height theo bài mẫu thực trên website. Bảng và ảnh hiển thị rộng 100%, chiều cao tự động, không min-width pixel ép bảng tràn. Tên ảnh và alt tối đa 8 từ. Link nằm trong câu qua anchor phù hợp; tối đa 3 outbound link trên bài, giữ nguồn nghiên cứu/credit ảnh riêng đầy đủ. FAQ có internal link và một outbound nếu cần trong giới hạn. Địa danh lịch sử có vị trí hiện nay đã kiểm chứng. Cluster cần bản đồ semantic/thực thể/câu hỏi và ranh giới pillar–vệ tinh; không kéo dài câu hoặc sinh bài vệ tinh chưa duyệt. Các điều chỉnh này ưu tiên hơn yêu cầu bôi đậm từ khóa trên heading ở ghi chú cũ.
+
 ---
 
 # 1. PROJECT VISION

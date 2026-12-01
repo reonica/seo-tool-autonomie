@@ -73,7 +73,7 @@ export async function main(args: string[], services: { preset: MarketPreset; dem
     const db = new DatabaseSync(':memory:');
     try { out({ productName: preset.productName, version: '0.1.0', node: process.version,
       sqlite: db.prepare('SELECT sqlite_version() AS version').get(), workspaceExists: existsSync(join(path, 'state', 'seonomie.sqlite')),
-      capabilities: { offlineDemo: true, profileOnboarding: true, resume: true, approval: 'demo-only',
+      capabilities: { offlineDemo: true, profileOnboarding: true, resume: true, approval: 'demo-only', editorialPreflight: true,
         aiResearchWriting: false, cmsBrowser: false, hostingUpload: false, applePhotos: false } }); }
     finally { db.close(); } return;
   }

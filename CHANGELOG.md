@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- Bridge fix: `sn_operation` uses `PDO::beginTransaction()`/`commit()` so CMSStore sees the open transaction on PHP 8.3 (exec('BEGIN') is invisible to `inTransaction()` before PHP 8.4). First production acceptance passed for auth, inventory, draft replay/conflict, media upload and checkpoint CAS.
+- CMS HTTP client/CLI and disabled-by-default PHP bridge for inventory, draft-only saves, contextual media filenames, operation reconciliation and versioned private checkpoints; no publish permission.
+- Site taxonomy preflight caps posts at five tags, reuses existing labels and flags new/duplicate tags; cloud/mobile setup and approval workflow documented.
+
+- Standalone Vietnamese editorial preflight with content/policy hashes and explicit limits; keyword/heading/FAQ/link/image-name checks.
+- Eight-word caption checks and required pre-upload/post-save media review routed through the SeoNomie entry skill; concise captions link to separate attribution records.
+- Media URL classification separates share pages from unverified image candidates; no remote connector or persistent-hosting claim.
+- Pilot-derived M2/M3 contracts and support for ratio-only thumbnails, managed-copy versus external-reference modes.
+
 ## 0.1.0 — 2026-11-29
 
 - M1 local foundation: typed core contracts, versioned schemas, Vietnam onboarding preset, multi-website SQLite state, checkpoints/leases, bounded fixture execution and demo approval gate.

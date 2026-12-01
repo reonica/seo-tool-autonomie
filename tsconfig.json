@@ -1,4 +1,4 @@
 {
   "files": [],
-  "references": [{ "path": "core-engine" }, { "path": "extensions/demo-runner" }]
+  "references": [{ "path": "core-engine" }, { "path": "extensions/demo-runner" }, { "path": "extensions/cms-http" }]
 }

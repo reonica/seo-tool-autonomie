@@ -1,6 +1,6 @@
 # Roadmap và acceptance tests — M1 đã triển khai
 
-Ngày 29/11/2026. M0 đã hoàn tất; người dùng đã duyệt và yêu cầu triển khai M1. M1 có nền tảng local chạy được, xem `M1-VALIDATION.md`; M2–M7 còn ở kế hoạch. Không ước lượng lịch cứng khi chưa biết CMS custom, UI, routing hosting và số website.
+Ngày 29/11/2026. M0 đã hoàn tất; người dùng đã duyệt và yêu cầu triển khai M1. M1 có nền tảng local chạy được, xem `M1-VALIDATION.md`. M2 đã có editorial preflight độc lập và bài pilot do Codex hỗ trợ; M2–M7 chưa nghiệm thu end-to-end. Xem [phần đã triển khai và phần còn thiếu](M2-M3-PILOT-LEARNINGS.md). Không ước lượng lịch cứng khi chưa biết CMS custom, UI, routing hosting và số website.
 
 ## M0 — Discovery đã hoàn tất
 
@@ -23,30 +23,41 @@ Acceptance tests:
 
 ## M2 — SEO và content engine
 
+Đã có `audit:content` kiểm cấu trúc, heading, từ khóa, ảnh và link theo policy; `auditTags()` kiểm tối đa 5 tag và đối chiếu inventory. Chưa tích hợp live runner/approval production. Kết quả `STRUCTURAL_PASS` không thay xác minh nguồn, ngôn ngữ hoặc inventory live. Bộ test bao gồm foundation, editorial và CMS HTTP; xem báo cáo khả năng đã xác minh thay vì suy toàn milestone từ số test.
+
 Phụ thuộc M1. Inventory từ fixture/import/sitemap có coverage; keyword/intent audit, brief, layout, evidence ledger, writing adapter, on-page và audit. Tái sử dụng phương pháp của skill sau khi tách dữ liệu riêng; nếu license chưa rõ thì dùng external private adapter hoặc viết implementation độc lập theo spec.
 
 Acceptance tests:
 
-- Candidate từ published/draft/scheduled/jobs; `DUPLICATE`, `INTENT_CONFLICT` dừng; `NEW_TOPIC` tiếp tục; overlap có báo cáo căn cứ.
+- Trước brief/writing, đánh giá cluster và bài hiện có; site yêu cầu strategy review phải chờ người dùng chốt phương án/URL ownership, kể cả NEW_TOPIC. Xem [hợp đồng review chiến lược](CONTENT-STRATEGY-REVIEW.md).
+- Candidate từ published/draft/scheduled/jobs; `DUPLICATE`, `INTENT_CONFLICT` dừng; `NEW_TOPIC` tiếp tục khi không còn gate strategy cần duyệt; overlap có báo cáo căn cứ.
 - Inventory thiếu draft/CPT báo coverage, không trả kết luận toàn site không trùng.
 - Fixture thiếu metrics không sinh search volume/KD/rank; claim thiếu evidence bị gate.
 - Brief đổi làm invalidation draft/audit; nguồn thay đổi quá freshness policy phải kiểm lại.
 - Nội dung nguồn chứa prompt injection không đổi tool policy, không gọi publish/secrets.
 - Validator HTML/link/metadata báo lỗi cụ thể; human/AI rubric xác minh intent, tính hữu ích và câu chữ, không chỉ snapshot tests.
+- Kiểm quy ước biên tập đã chọn: tối thiểu 1.500 từ theo phép đếm công bố, heading H2/H3/H4 có số đúng cấp, kết luận trước FAQ, báo số lần và mật độ từ khóa chính/phụ cùng mức lệch làm tròn; xem [quy ước](CONTENT-EDITORIAL-STANDARDS.md).
 - Reviewer ghi đúng mức độc lập; hết vòng sửa/call budget chuyển trạng thái chờ, không loop.
 
 ## M3 — Media local và gói nội dung hoàn chỉnh
 
 Phụ thuộc M1–M2. Index ảnh được cho phép, chọn theo rights/context, derivative WebP, ALT/caption, link placement, cache tăng dần; exporter demo có layout và routing giả lập.
 
+Thiết kế media có bốn nguồn: mạng có quyền sử dụng, Pinterest người dùng, shared drive và Apple Photos. Catalog AI dùng chung, tách source khỏi delivery; index lần đầu rồi cập nhật tăng dần. Connector Photos triển khai sau bài đầu tiên, không coi phân loại URL hiện tại là connector đã hoạt động.
+
 Acceptance tests:
 
+- Onboarding media cho người dùng chọn thư viện chung ngoài tool, thư viện riêng và thư mục ảnh bài trước upload; đường dẫn riêng không vào source/bundle. Mỗi bài tối đa 1 thumbnail và 2 ảnh nội dung. Xem [hướng dẫn lưu ảnh](MEDIA-STORAGE.md).
+- Thumbnail chỉ bắt buộc tỷ lệ 16:9; 1.440 × 810 px là tham khảo, không ép phóng file nhỏ. Chế độ URL ngoài có thể cắt khung CSS; ảnh nội dung rộng 100% và cao tự nhiên. Phân biệt kiểm URL, xử lý file và upload; một lần thử thành công chưa phải connector đã nghiệm thu.
+- Nguồn local/Photos được phép truy cập được kiểm trước nguồn ngoài; phân biệt chưa tìm với đã tìm nhưng thiếu ảnh. Ảnh xuất từ Photos dùng qua local provider; không tuyên bố hỗ trợ Photos connector trực tiếp khi chưa có nghiệm thu.
 - File gốc giữ nguyên hash; derivative đúng kích thước/orientation, GPS nhạy cảm bị bỏ, path/symlink ngoài scope bị từ chối.
 - Ảnh trùng reuse, ảnh không rõ quyền/sai địa danh bị gate; không có ảnh phù hợp thì yêu cầu bổ sung hoặc placeholder theo policy.
 - Chỉ index lại ảnh thay đổi; upload chưa xác nhận không xóa tạm; retention dọn đúng derivative, không xóa original.
 - Render desktop/mobile của gói mẫu không hỏng heading, anchor, ảnh, bảng; metadata và internal links trong đúng vị trí.
 
 ## M4A — Pilot qua giao diện CMS custom
+
+Pilot Codex-assisted đã lưu/read-back draft, media và tag thật qua browser. CMS HTTP adapter được xây và kiểm local cho nhánh cloud; chưa kích hoạt trên hosting. [Hướng dẫn cụ thể và giới hạn duyệt điện thoại](CLOUD-WORKFLOW.md). Quyền đọc/ghi mới phải được chủ website cho phép ở bước kích hoạt.
 
 Phụ thuộc M2–M3 và một CMS staging/demo được người dùng chỉ định, có browser capability tương ứng. Ưu tiên đường này nếu đã có CMS sử dụng được và máy/phiên sẵn sàng. Không bắt xây API trước.
 

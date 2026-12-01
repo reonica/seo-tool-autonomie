@@ -142,6 +142,16 @@ Renderer theo capability của CMS: HTML thân bài, Markdown hoặc structured 
 
 Apple Photos: helper Swift/PhotoKit riêng, người dùng cấp quyền hệ điều hành; helper tự giới hạn vào thao tác đọc, cơ chế quyền và khả năng cưỡng chế giới hạn này phải kiểm ở spike. Không parse SQLite nội bộ Photos; không upload toàn thư viện. iCloud tải theo nhu cầu phải xin policy network. Mac offline → `WAITING_PROVIDER`; khởi chạy lại mới resume. Quyền, signing, GPS/EXIF, HEIC và iCloud cần spike trên máy thật trước cam kết hỗ trợ.
 
+### 8.4. Chạy khi máy cá nhân tắt — thiết kế mở rộng
+
+Codex Cloud dùng workspace, tools, quyền mạng và credentials của môi trường cloud; không kế thừa phiên browser hoặc đường dẫn private trên máy cá nhân. Xem [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments). Repo source chỉ cung cấp code; profile, jobs, catalog và ảnh riêng cần kênh dữ liệu được cấu hình riêng, không đưa chúng vào Git public để tiện truy cập.
+
+Đường cloud ưu tiên CMS HTTP adapter có quyền tối thiểu: inventory, upload và lưu/read-back draft; tách quyền publish. Nếu CMS hiện chỉ có session/CSRF dành cho giao diện, phải tích hợp và kiểm cơ chế xác thực cho runner trước khi coi cloud delivery hoạt động. Có thể dùng browser chạy trên cloud nếu môi trường thật sự cung cấp và xác thực được; không mặc định có cùng browser bridge của chat desktop. Với static target, có thể gửi bundle qua transport được cấp quyền và kiểm; CMS động vẫn cần import/API đúng mô hình dữ liệu.
+
+Photos helper vẫn chạy trên Mac. Catalog cùng thumbnail giúp cloud tìm ảnh sau khi được đồng bộ vào kho private online, nhưng xuất bản còn cần file đủ chất lượng đã đồng bộ hoặc URL truy cập được. Chỉ có embedding/asset ID không đủ lấy file khi Mac tắt. Ảnh chưa đồng bộ phải dùng nguồn online đã chọn hoặc chờ provider, không báo đã lấy được từ Photos.
+
+Cloud task không tự là một dịch vụ luôn chạy. Tự động theo lịch/queue cần runner và nơi lưu trạng thái bền vững riêng. M1 chưa có cấu hình cloud, đồng bộ catalog, cloud CMS/hosting adapter hoặc deployment được nghiệm thu.
+
 ## 9. Bảo mật và ngân sách
 
 Nguồn crawl, search, HTML, EXIF, tài liệu bên ngoài là dữ liệu không tin cậy; không được thay system policy, xin secrets hay điều khiển shell. AI không giữ CMS credentials. Policy kiểm lại trước mọi tool ghi. Nội dung publish sanitize, URL fetch giới hạn scheme, host, redirects, private IP/DNS và kích thước; localhost chỉ cho phép ở test hoặc profile connector đã cho phép rõ ràng.

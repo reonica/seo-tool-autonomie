@@ -47,6 +47,10 @@ Preset mặc định ưu tiên Việt Nam: `VN`, `vi-VN`, `Asia/Ho_Chi_Minh`, gi
 
 Database là nguồn profile chuẩn của M1. `profile` xuất bản cấu hình không chứa credential references; có thể lưu JSON và import bằng `init --profile` vào workspace mới. Không ghi đè site ID đã tồn tại; M1 chưa có lệnh update profile hoặc migrate profile từ phiên bản tương lai.
 
+## Chọn nơi lưu ảnh trước khi dùng workflow media
+
+M1 chưa có media pipeline hoặc Apple Photos connector. Trước khi chạy pilot media hoặc dùng module tương lai, người dùng chọn thư viện dùng chung **ngoài thư mục tool**, thư viện ảnh riêng của dự án và thư mục chứa tối đa 3 ảnh cho bài. Đích CMS/hosting được xác nhận riêng trước upload. Không đặt ảnh thật hoặc đường dẫn máy cá nhân trong source để đóng gói. Xem [hướng dẫn chọn vị trí lưu ảnh](../MEDIA-STORAGE.md), gồm cách dùng ảnh đã xuất từ Photos qua nguồn local.
+
 ## Tạo job, kiểm tra và duyệt demo
 
 ```bash

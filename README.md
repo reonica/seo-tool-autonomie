@@ -4,6 +4,10 @@ Bộ công cụ vận hành nội dung SEO local, ưu tiên thị trường Vi�
 
 **Hiện trạng:** M1 foundation đã triển khai. Có onboarding, SQLite state, job/checkpoint/lease, duyệt fixture, backup/restore, export và demo offline. Chưa có nghiên cứu/viết bài SEO thật, media pipeline hoặc tự đăng qua CMS/hosting. M2–M5 là các bước tiếp theo.
 
+Đã có thêm `npm run audit:content -- <draft.md> <policy.json>` để kiểm cấu trúc bài Markdown theo quy ước rút từ pilot. Đây là preflight độc lập, chưa phải live runner M2/M3. Xem [hợp đồng và kết quả học từ pilot](docs/M2-M3-PILOT-LEARNINGS.md).
+
+Đã xây riêng `cms:cloud` và bridge CMS HTTP cho inventory, draft, media và checkpoint; đã kiểm local và nghiệm thu trên một website production thật (01/12/2026); chưa nối Cloud worker và không có quyền publish. [Cấu hình Cloud và duyệt trên điện thoại](docs/CLOUD-WORKFLOW.md), [hợp đồng/cách cài bridge](docs/connectors/CMS-HTTP.md).
+
 ## Chạy thử
 
 Cần Node.js **24.22.1**, npm; không cần credentials production.
@@ -24,7 +28,7 @@ Demo tạo workspace tạm riêng, đi qua gate `WAITING_APPROVAL`, tự duyệt
 | Lớp | Vai trò hiện tại |
 |---|---|
 | [Core engine](core-engine/README.md) | Schemas, onboarding, state, checkpoints, leases, approval và operation ledger |
-| [Extensions](extensions/README.md) | Offline fixture runner hiện có; CMS browser, hosting, media và AI adapters phát triển sau |
+| [Extensions](extensions/README.md) | Offline fixture runner và CMS HTTP draft/media/checkpoint adapter; cloud activation, live orchestration và publisher còn phát triển |
 | Private workspace | SQLite chứa profiles/jobs/artifacts và bản backup; runtime ngoài source, không đưa lên Git |
 
 Việt Nam là preset mặc định trong `config/presets/vietnam.json`; mỗi profile chọn market/locale/timezone/voice. Branding hiển thị thuộc preset. Mở rộng thị trường hoặc đổi thương hiệu không yêu cầu viết lại state engine; vẫn cần thêm nguồn, nội dung và tích hợp phù hợp thị trường đó.
@@ -42,6 +46,8 @@ Tách repo công cụ và repo website giúp quy trình backup/deploy rõ ràng.
 - [Dependencies](docs/DEPENDENCIES.md), [technical decisions](docs/TECHNICAL_DECISIONS.md).
 - [Roadmap + acceptance tests](docs/ROADMAP.md), [kết quả M1](docs/M1-VALIDATION.md).
 - [Khả năng đã xác minh](docs/VERIFIED_CAPABILITIES.md), [phân phối và license](docs/DISTRIBUTION.md).
+- [Quy ước biên tập tiếng Việt](docs/CONTENT-EDITORIAL-STANDARDS.md).
+- [Chọn vị trí lưu ảnh trước khi upload](docs/MEDIA-STORAGE.md): thư viện chung ngoài tool, thư viện riêng theo dự án và bộ ảnh cho từng bài.
 
 Bốn báo cáo skill inventory/mapping/gap/reuse cùng bằng chứng nguồn cá nhân được giữ local trong `private-workspace/discovery/`, bị loại khỏi Git. Không sao chép skill gốc hoặc thông tin website thật vào source sản phẩm.
 
@@ -49,6 +55,7 @@ Bốn báo cáo skill inventory/mapping/gap/reuse cùng bằng chứng nguồn c
 
 ```bash
 npm test
+npm run test:cms-php  # khi có PHP/PDO SQLite
 npm run check:source
 ```
 

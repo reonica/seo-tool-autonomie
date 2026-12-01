@@ -1,0 +1,6 @@
+{
+  "endpoint": "https://example.com/cms/seonomie.php",
+  "expectedSiteUrl": "https://example.com",
+  "tokenEnv": "SEONOMIE_CMS_TOKEN",
+  "mediaRoot": "/absolute/private/media"
+}

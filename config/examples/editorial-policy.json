@@ -1,0 +1,11 @@
+{
+  "domain": "https://example.com",
+  "primaryKeyword": "chủ đề minh họa",
+  "secondaryKeywords": ["khái niệm liên quan", "thông tin cơ bản"],
+  "minimumWordUnits": 1500,
+  "maxOutboundLinks": 3,
+  "maxImageAltWords": 8,
+  "maxImageFilenameWords": 8,
+  "maxImageCaptionWords": 8,
+  "densityPercentPerGroup": 0.5
+}

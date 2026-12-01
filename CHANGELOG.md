@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Skills phase 1: each skill runs standalone with whatever input and access the user has (levels 0–3), exchanges results through shared artifact formats, and ships its own `references/` (synced from `shared/references/` by `npm run skills:sync`). Default editorial standard applies until the user asks to change it per site. Renamed keyword-review → keyword-research, editorial → content-write, cms-bridge → publish (adds export and CMS UI channels). Technical/off-page SEO points to claude-seo.
 - Claude Code plugin: `.claude-plugin/` marketplace + six skills in `skills/` (seonomie, keyword-review, editorial, media, presentation, cms-bridge); Codex entry now routes to `skills/`.
 - Released under the MIT License.
 - Bridge fix: `sn_operation` uses `PDO::beginTransaction()`/`commit()` so CMSStore sees the open transaction on PHP 8.3 (exec('BEGIN') is invisible to `inTransaction()` before PHP 8.4). First production acceptance passed for auth, inventory, draft replay/conflict, media upload and checkpoint CAS.

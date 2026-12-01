@@ -1,7 +1,7 @@
 {
   "name": "seonomie",
-  "version": "0.2.0",
-  "description": "SeoNomie: quy trình nội dung SEO tiếng Việt từ một từ khóa — rà chiến lược, biên tập, ảnh, kiểm trình bày và lưu nháp CMS qua bridge HTTP, với ba điểm duyệt của người dùng.",
+  "version": "0.3.0",
+  "description": "SeoNomie: bộ skill nội dung SEO tiếng Việt — nghiên cứu từ khóa, viết bài, ảnh, đưa bài lên CMS, kiểm trang. Mỗi skill dùng riêng được; ghép lại thành quy trình có ba điểm duyệt.",
   "author": {
     "name": "Reonica",
     "url": "https://github.com/reonica"

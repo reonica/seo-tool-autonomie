@@ -17,22 +17,28 @@ Trong Claude Code, gõ lần lượt:
 /plugin install seonomie@reonica-seonomie
 ```
 
-Plugin gồm 6 skill trong [`skills/`](skills):
+Plugin gồm 6 skill trong [`skills/`](skills). **Mỗi skill dùng riêng được**, chỉ cần từ khóa hoặc nội dung người dùng đưa; khi cài cả bộ, các skill nối với nhau qua file kết quả chung.
 
-| Skill | Dùng khi |
-| --- | --- |
-| [`seonomie`](skills/seonomie/SKILL.md) | Lối vào: điều phối order từ một từ khóa, ba điểm duyệt, lệnh CLI |
-| [`seonomie-keyword-review`](skills/seonomie-keyword-review/SKILL.md) | Rà intent, bài đã có, trùng chủ đề, cluster, rồi trả phương án để quyết định |
-| [`seonomie-editorial`](skills/seonomie-editorial/SKILL.md) | Viết và biên tập bài tiếng Việt, kiểm bằng `audit:content` |
-| [`seonomie-media`](skills/seonomie-media/SKILL.md) | Chọn ảnh, tên/alt/caption, nguồn và quyền ảnh |
-| [`seonomie-presentation`](skills/seonomie-presentation/SKILL.md) | Kiểm trang render desktop/mobile, `audit:presentation` |
-| [`seonomie-cms-bridge`](skills/seonomie-cms-bridge/SKILL.md) | Cài, nghiệm thu và dùng bridge CMS (nháp, ảnh, checkpoint) |
+| Skill | Dùng khi | Đầu vào tối thiểu |
+| --- | --- | --- |
+| [`seonomie`](skills/seonomie/SKILL.md) | Chưa biết bắt đầu từ đâu, hoặc muốn làm trọn từ một từ khóa (ba điểm duyệt) | Việc muốn làm |
+| [`seonomie-keyword-research`](skills/seonomie-keyword-research/SKILL.md) | Nghiên cứu từ khóa, xem trùng bài nào, có nên xây cluster | Từ khóa |
+| [`seonomie-content-write`](skills/seonomie-content-write/SKILL.md) | Lập brief và viết bài theo chuẩn, tự kiểm số liệu | Từ khóa hoặc brief |
+| [`seonomie-media`](skills/seonomie-media/SKILL.md) | Chọn ảnh, tên/alt/caption, nguồn và quyền ảnh | Chủ đề bài |
+| [`seonomie-publish`](skills/seonomie-publish/SKILL.md) | Xuất gói file để dán vào CMS, lưu nháp qua CMS hoặc bridge, cài bridge | Bài viết |
+| [`seonomie-presentation`](skills/seonomie-presentation/SKILL.md) | Kiểm bài hiển thị đúng trên website so với bài mẫu | URL bài |
 
-**Chỉ dùng một skill:** chép thư mục skill đó, ví dụ `skills/seonomie-editorial/`, vào `~/.claude/skills/` (dùng cho mọi dự án) hoặc `.claude/skills/` của một dự án. Skill `seonomie` gọi các skill còn lại, nên muốn chạy cả quy trình thì cài cả plugin.
+Không cần là chủ website: skill tự hạ về mức truy cập người dùng có (từ khóa → URL công khai → tài khoản CMS → hosting) và nói rõ phần người dùng tự làm. Chuẩn biên tập mặc định (1.500 từ, H2 La Mã, mật độ 0,5%…) áp dụng ngay; muốn đổi thì nói với skill, thay đổi được ghi vào hồ sơ website.
+
+Technical SEO, off-page và backlink: dùng bộ [`claude-seo`](https://github.com/reonica/claude-seo).
+
+**Chỉ dùng một skill:** chép thư mục skill đó, ví dụ `skills/seonomie-content-write/`, vào `~/.claude/skills/` (dùng cho mọi dự án) hoặc `.claude/skills/` của một dự án. Mỗi thư mục đã có sẵn `references/` nên chạy được một mình.
 
 **Codex:** mở repo này, Codex đọc `.agents/skills/seonomie` và được chuyển sang `skills/`.
 
-Plugin chỉ chứa hướng dẫn cho agent. Các lệnh `audit:content`, `audit:presentation`, `cms:cloud` và CLI cần bản clone repo đã build (mục dưới). Mỗi website cần cài bridge và token riêng; dữ liệu, credential và thư viện ảnh nằm ngoài repo.
+**Sửa skill:** tài liệu dùng chung nằm ở `shared/references/`; sửa ở đó rồi chạy `npm run skills:sync` để chép vào từng skill (`npm test` báo lỗi nếu bản chép lệch).
+
+Plugin chỉ chứa hướng dẫn cho agent. Các lệnh `audit:content`, `audit:presentation`, `cms:cloud` và CLI cần bản clone repo đã build (mục dưới); không có thì skill tự kiểm bằng tay. Dữ liệu, credential và thư viện ảnh nằm ngoài repo.
 
 ## Chạy thử
 

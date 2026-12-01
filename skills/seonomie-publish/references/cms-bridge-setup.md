@@ -1,21 +1,6 @@
----
-name: seonomie-cms-bridge
-description: >-
-  Cài, kích hoạt, nghiệm thu và dùng SeoNomie CMS HTTP bridge (PHP) trên hosting
-  của một website: inventory, lưu nháp, upload ảnh, checkpoint qua HTTPS với
-  Bearer token; không có quyền publish/xóa. Dùng khi nối website mới vào
-  SeoNomie, khi đọc inventory/lưu nháp qua API, hoặc khi xử lý lỗi ghi CMS.
-user-invocable: true
-argument-hint: "<capabilities|inventory|get|save-draft|upload|checkpoint|checkpoint-save>"
-license: MIT
-metadata:
-  version: "0.2.0"
-  category: integration
----
+# Cài và nghiệm thu SeoNomie CMS bridge
 
-# CMS HTTP bridge
-
-Hợp đồng và cách cài: `docs/connectors/CMS-HTTP.md`. Cloud và điện thoại: `docs/CLOUD-WORKFLOW.md`. Bridge chỉ hợp với CMS có interface `CMSStore` tương thích; CMS khác cần adapter riêng.
+Dành cho chủ website (mức truy cập 3). Mã nguồn bridge nằm trong repo `seo-tool-autonomie`, thư mục `extensions/cms-http/php/`; hợp đồng chi tiết ở `docs/connectors/CMS-HTTP.md` của repo. Bridge chỉ hợp với CMS có giao diện lưu trữ `CMSStore` tương thích; CMS khác cần adapter riêng.
 
 ## Quyền và an toàn
 
@@ -26,7 +11,7 @@ Hợp đồng và cách cài: `docs/connectors/CMS-HTTP.md`. Cloud và điện t
 ## Cài và kích hoạt (một lần cho mỗi website)
 
 1. Sao lưu database CMS, file cấu hình và đúng các file sẽ đụng tới. Ghi hash trước khi sửa.
-2. Chép `extensions/cms-http/php/seonomie.php` và `bridge-lib.php` vào `cms/` cạnh `api.php`. Kiểm cú pháp bằng **đúng phiên bản PHP của hosting** (`php -l`).
+2. Chép `seonomie.php` và `bridge-lib.php` vào `cms/` cạnh `api.php`. Kiểm cú pháp bằng **đúng phiên bản PHP của hosting** (`php -l`).
 3. Thêm khối cấu hình ở cuối `cms/.htaccess`, giữ nguyên các dòng cũ:
 
 ```apache

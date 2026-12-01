@@ -11,8 +11,8 @@
     {
       "name": "seonomie",
       "source": "./",
-      "description": "6 skill: seonomie (điều phối), seonomie-keyword-review, seonomie-editorial, seonomie-media, seonomie-presentation, seonomie-cms-bridge.",
-      "version": "0.2.0",
+      "description": "6 skill dùng riêng hoặc ghép thành quy trình: seonomie (dẫn đường), seonomie-keyword-research, seonomie-content-write, seonomie-media, seonomie-publish, seonomie-presentation.",
+      "version": "0.3.0",
       "author": {
         "name": "Reonica"
       },

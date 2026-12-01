@@ -1,52 +1,60 @@
 ---
 name: seonomie
 description: >-
-  Điều phối một order nội dung SEO tiếng Việt của SeoNomie từ một từ khóa:
-  inventory website, duyệt chiến lược, viết, chọn ảnh, lưu nháp CMS, kiểm trang
-  và duyệt xuất bản. Dùng khi người dùng giao từ khóa/bài mới cho một website đã
-  có profile, hỏi trạng thái job, hoặc cần chạy demo/doctor/backup của công cụ.
+  Lối vào của bộ SeoNomie cho nội dung SEO tiếng Việt. Hỏi người dùng muốn làm
+  gì rồi chọn skill phù hợp (nghiên cứu từ khóa, viết bài, ảnh, đưa bài lên CMS,
+  kiểm trang), hoặc chạy trọn quy trình từ một từ khóa với ba điểm duyệt. Dùng
+  khi người dùng mới chưa biết bắt đầu từ đâu, giao một từ khóa và muốn làm từ
+  đầu đến cuối, hoặc hỏi bộ SeoNomie làm được gì.
 user-invocable: true
-argument-hint: "<từ khóa> [--site <profile>]"
+argument-hint: "[từ khóa hoặc việc muốn làm]"
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   category: seo
 ---
 
-# SeoNomie — điều phối order
+# SeoNomie — dẫn đường và điều phối
 
-Skill này là lối vào. Nó giữ thứ tự bước và ba điểm duyệt; phần chuyên môn nằm ở các skill con. Khi một skill con chưa được cài, đọc tài liệu tương ứng trong `docs/` của repo `seo-tool-autonomie`.
+Tài liệu đi kèm trong thư mục `references/` của skill này:
+- `skill-map.md`: skill nào làm việc gì, đầu vào tối thiểu, đầu ra.
+- `access-levels.md`: mức truy cập 0–3 và kênh đăng bài.
+- `artifacts.md`: mẫu file kết quả dùng chung.
+- `editorial-standard.md`: chuẩn biên tập mặc định.
 
-## Trước khi nhận order
+## 1. Hiểu người dùng cần gì
 
-1. Xác định website/profile, ngôn ngữ, tác giả hiển thị và kênh đưa bài lên (CMS bridge, CMS UI hay file bàn giao). Không lấy tên đăng nhập CMS làm tác giả.
-2. Kiểm khả năng thật: trong bản clone repo chạy `npm ci --ignore-scripts && npm run build`, rồi `npm run cli -- doctor`. Với CMS bridge, gọi `capabilities` (xem skill `seonomie-cms-bridge`). Báo đúng phần chưa có, không suy ra từ tài liệu.
-3. Không có runner tự nghiên cứu/viết/xuất bản. Agent làm từng bước với người dùng; `COMPLETED` của demo chỉ là fixture.
+Nếu người dùng chưa nói rõ, hỏi **một câu**: muốn nghiên cứu từ khóa, viết bài mới, chuẩn bị ảnh, đưa bài lên website, kiểm bài trên website, hay làm trọn từ một từ khóa? Kèm một dòng giải thích cho từng lựa chọn, lấy từ `skill-map.md`.
 
-## Chuỗi bước và ba điểm duyệt
+- Một việc cụ thể → chuyển sang đúng skill đó, nói rõ tên skill để lần sau người dùng gọi thẳng. Chạy xong skill đó thì **dừng**, chỉ gợi ý bước tiếp theo.
+- Technical SEO, off-page, backlink → nói đây là phần của bộ `claude-seo`, gợi ý skill tương ứng bên đó.
+- Trọn quy trình → mục 3.
 
-| Bước | Skill | Kết quả |
+Skill con chưa được cài thì làm theo tóm tắt trong `skill-map.md` và chuẩn trong `editorial-standard.md`, đồng thời báo người dùng cài thêm skill đó.
+
+## 2. Hồ sơ website
+
+Nếu có website, tìm `site-profile` người dùng đưa; chưa có thì hỏi gọn: domain, tác giả hiển thị, mức truy cập, kênh đăng bài. Không có website vẫn làm được ở mức 0. Không hỏi lại chuẩn biên tập: dùng mặc định, chỉ đổi khi người dùng yêu cầu và ghi vào hồ sơ.
+
+## 3. Trọn quy trình từ một từ khóa
+
+| Bước | Skill | Dừng chờ duyệt |
 | --- | --- | --- |
-| 1. Inventory + rà từ khóa | `seonomie-keyword-review` | Báo cáo intent, bài đã có, overlap, phương án cluster |
-| **Duyệt 1 — chiến lược** | — | Người dùng chọn phương án; ghi version/hash của báo cáo |
-| 2. Brief, viết, biên tập | `seonomie-editorial` | Bài ≥1.500 từ, đạt `audit:content` |
-| 3. Chọn và chuẩn bị ảnh | `seonomie-media` | Tối đa 3 ảnh, tên/alt/caption ≤8 từ, hồ sơ nguồn |
-| **Duyệt 2 — nội dung và ảnh** | — | Duyệt đúng bản preview, title/SEO, tag, ảnh |
-| 4. Lưu nháp CMS | `seonomie-cms-bridge` | Record draft + media, đọc lại sau lưu |
-| 5. Kiểm trang render | `seonomie-presentation` | Desktop/mobile, component, `audit:presentation` |
-| **Duyệt 3 — xuất bản** | — | Chủ website xuất bản trong CMS; bridge không có quyền publish |
+| 1. Nghiên cứu, phương án | `seonomie-keyword-research` | **Duyệt chiến lược** |
+| 2. Brief và viết | `seonomie-content-write` | |
+| 3. Ảnh | `seonomie-media` | **Duyệt nội dung và ảnh** |
+| 4. Gói đăng bài, lưu nháp | `seonomie-publish` | |
+| 5. Kiểm trang | `seonomie-presentation` | **Duyệt xuất bản** |
 
-Không bỏ điểm duyệt vì người dùng nói "chủ động". Sửa nội dung, ảnh hoặc phạm vi sau khi duyệt thì nêu rõ phần bị ảnh hưởng và xin duyệt lại phần đó. Mỗi lần dừng, lưu checkpoint và báo job/version/hash để tiếp tục được.
+- Không bỏ điểm duyệt vì người dùng nói "cứ làm". Mỗi lần dừng, đưa đúng file kết quả kèm version.
+- Sửa sau khi duyệt: tăng version, nêu phần bị ảnh hưởng, xin duyệt lại phần đó.
+- Xuất bản do người có quyền thực hiện trong CMS. Bộ này không tự xuất bản.
+- Bước nào không làm được ở mức truy cập hiện tại (ví dụ lưu nháp khi chỉ ở mức 0): tạo gói `export` và hướng dẫn người dùng tự làm, rồi tiếp tục.
 
-## Lệnh M1 của công cụ
+## 4. Báo cáo cuối
 
-Chạy ở thư mục gốc repo. Workspace runtime đặt ngoài source (`--workspace` hoặc `SEONOMIE_WORKSPACE`); không commit profile, database hay credential.
+Liệt kê các file kết quả, version, trạng thái (nháp, đã duyệt, đã xuất bản), số liệu tự kiểm và phần chưa kiểm. Chưa xuất bản thì ghi là nháp.
 
-- Onboarding: `npm run cli -- init` (terminal tương tác) hoặc truyền flag/`--profile`.
-- Job demo: `order --site <id> --keyword <text> --demo`, rồi `run`, `status`, `resume`. Sau lỗi, chẩn đoán mã lỗi trước `resume --retry`.
-- Duyệt fixture: `approve --action review-demo` chỉ dùng cho demo, không bao giờ là duyệt production.
-- Sao lưu: `backup`, `restore --backup <file> --workspace <thư-mục-mới>`, `export`. Backup chứa dữ liệu riêng.
+## 5. Công cụ dòng lệnh (không bắt buộc)
 
-## Báo cáo cuối order
-
-Liệt kê CMS ID/version, URL, trạng thái (draft hay đã xuất bản), số liệu kiểm (số từ, mật độ, link, ảnh) và phần chưa kiểm. Chưa xuất bản thì ghi là draft. Không báo hoàn tất chỉ vì HTTP 200 hoặc preflight đạt.
+Nếu có bản clone repo `seo-tool-autonomie` (`npm ci --ignore-scripts && npm run build`): `npm run audit:content` kiểm bài, `npm run audit:presentation` kiểm evidence trang, `npm run cms:cloud` gọi bridge, `npm run cli -- doctor` báo khả năng hiện có. Không có thì các skill tự kiểm bằng tay theo hướng dẫn của từng skill.

@@ -1,47 +1,47 @@
 ---
 name: seonomie-media
 description: >-
-  Chọn, chuẩn bị và ghi nguồn ảnh cho bài SEO: tối đa 3 ảnh (1 thumbnail 16:9 +
-  2 ảnh thân bài), tên file/alt/caption tối đa 8 từ, link nguồn gắn trên caption,
-  managed-copy hay external-reference, hồ sơ quyền ảnh riêng. Dùng khi tìm ảnh,
-  đặt tên/alt/caption, quyết định nơi lưu ảnh hoặc kiểm ảnh sau khi lưu CMS.
+  Chọn, đặt tên và ghi nguồn ảnh cho bài viết: tối đa 3 ảnh (1 thumbnail 16:9 +
+  2 ảnh thân bài), tên file/alt/caption tối đa 8 từ, kiểm quyền dùng ảnh, chọn
+  lưu bản sao hay dùng URL ngoài, và kiểm ảnh sau khi lưu CMS. Dùng khi cần tìm
+  ảnh cho bài, viết alt/caption, kiểm giấy phép ảnh hoặc rà ảnh của một bài.
 user-invocable: true
-argument-hint: "<bài hoặc danh sách ảnh>"
+argument-hint: "<draft | chủ đề bài | danh sách ảnh>"
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   category: content
 ---
 
 # Ảnh cho bài viết
 
-Hướng dẫn đầy đủ: `docs/MEDIA-STORAGE.md` (mục 4.1 là bước kiểm bắt buộc). Thư viện ảnh và hồ sơ quyền thuộc người dùng, nằm ngoài repo công cụ.
+Chuẩn số ảnh, kích thước, tên/alt/caption: mục 5 của `references/editorial-standard.md`. Kết quả ghi thành `media-manifest` (mẫu ở `references/artifacts.md`).
 
-## Chọn ảnh
+## Đầu vào — dùng cái nào có
 
-- Tối đa 3 ảnh: 1 thumbnail, 2 ảnh thân bài.
-- Ưu tiên thư viện của người dùng khi đã được cấp quyền. Chưa tìm ở đâu thì ghi `NOT_SEARCHED`, không ghi "không có ảnh".
-- Kiểm quyền dùng của từng ảnh. Tải được không có nghĩa là được dùng; ảnh dùng chéo dự án cần giấy phép cho phép.
-- Không tự scrape Pinterest, không đọc database Photos. Link chia sẻ tạm thời chỉ dùng để nhập ảnh, không đặt thẳng vào bài.
+| Có gì | Làm thế nào |
+| --- | --- |
+| Chủ đề hoặc từ khóa | Đề xuất 3 ảnh: nội dung ảnh, vai trò, từ khóa tìm, nguồn gợi ý |
+| `draft` | Đọc vị trí `![…](anh-n)` và ngữ cảnh từng đoạn để chọn ảnh khớp |
+| Ảnh người dùng đưa (file/URL) | Kiểm nguồn, quyền, khung hình; viết tên/alt/caption |
+| Thư viện ảnh người dùng cấp quyền | Tìm ở đó trước. Chưa tìm thì ghi `NOT_SEARCHED`, không ghi "không có ảnh" |
+| Bài đã đăng (URL) | Rà ảnh hiện có theo chuẩn, đề xuất sửa |
 
-## Kích thước và hiển thị
+## Quy tắc
 
-- Thumbnail khung 16:9. 1.440 × 810 chỉ là tham khảo; không phóng ảnh nhỏ cho đủ pixel.
-- Ảnh thân bài rộng 100% cột, cao tự nhiên, không cắt.
-- Chọn cho từng ảnh một trong hai chế độ:
-  - `managed-copy`: nhập vào thư viện, giữ bản gốc, tạo bản dùng cho bài (WebP khi đích hỗ trợ), tải lên hosting/CMS.
-  - `external-reference`: giữ URL file ảnh đã kiểm (HTTPS, đúng là ảnh, tải được từ trang đích, CSP), lưu nguồn riêng.
+- **Quyền dùng ảnh**: ghi tác giả, giấy phép, trang nguồn cho từng ảnh. Tải được không có nghĩa là được dùng. Không rõ quyền thì báo, không tự dùng.
+- Không scrape Pinterest, không đọc database ứng dụng ảnh. Link chia sẻ tạm thời chỉ để tải ảnh về, không đặt thẳng vào bài.
+- **Tên, alt, caption**: mỗi mục tối đa 8 từ, đúng chủ thể ảnh. Tên file ASCII nối bằng dấu gạch; alt có dấu, văn bản thuần.
+- **Nguồn**: caption là tên ngắn, link tới trang nguồn ảnh; link này tính vào giới hạn outbound của bài. Không tạo trang credit riêng; không đặt một dòng credit đứng riêng ở đầu thân bài.
+- **Chế độ phân phối** cho từng ảnh:
+  - `managed-copy`: giữ bản gốc, tạo bản dùng cho bài (WebP khi website hỗ trợ), tải lên website.
+  - `external-reference`: dùng URL file ảnh đã kiểm (HTTPS, đúng là ảnh, hiển thị được trên trang đích).
+- Thư viện ảnh và hồ sơ quyền ảnh thuộc người dùng, không lưu vào repo công cụ.
 
-## Tên, alt, caption
+## Sau khi lưu lên CMS (khi có mức truy cập 2)
 
-- Tên file, alt và caption: mỗi mục tối đa **8 từ**, đúng chủ thể và bối cảnh. Tên file ASCII nối bằng dấu gạch, không tính đuôi. Alt có dấu, văn bản thuần.
-- Caption là tên ngắn, gắn link trực tiếp tới trang nguồn ảnh. Link này tính vào giới hạn 3 outbound của bài.
-- Không tạo trang credit riêng. Tác giả, giấy phép, lịch sử xử lý giữ trong hồ sơ asset (`asset.json`) và metadata phù hợp.
-- Không đặt một ảnh credit đứng riêng ở đầu thân bài; nếu cần, gắn link nguồn lên một cụm từ đúng ngữ cảnh trong đoạn văn.
+1. Ghi URL server thật, tên gốc, hash. CMS đổi tên file thì ghi rõ.
+2. Mở lại bài đã lưu: số ảnh, URL, alt, caption, link nguồn, thumbnail 16:9, ảnh thân bài rộng 100%.
+3. Chưa kiểm hiển thị thì chưa kết luận ảnh đã xong. Không xuất bản để thử.
 
-## Trước và sau khi lưu CMS
-
-1. Trước upload: cho người dùng xem thư mục thư viện, tối đa 3 asset, đích tải lên và việc ghi đè nếu có.
-2. Sau upload: ghi URL server thật, tên gốc, hash. CMS đổi tên file thì ghi rõ khác biệt.
-3. Mở lại record đã lưu: số ảnh, URL, alt, caption, link nguồn, thumbnail 16:9, ảnh thân bài 100%. Sanitizer có thể bỏ class/style.
-4. Chưa kiểm render thì chưa kết luận ảnh đã xong. Không xuất bản để thử.
+Không có quyền CMS: bàn giao `media-manifest` cùng file ảnh để người dùng tự tải lên.

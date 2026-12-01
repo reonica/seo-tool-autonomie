@@ -1,47 +1,50 @@
 ---
 name: seonomie-presentation
 description: >-
-  Học cấu trúc giao diện website trước khi đưa bài lên CMS và kiểm bản render
-  trên desktop/mobile so với một bài chuẩn: breadcrumb, chuyên mục, tác giả,
-  mục lục, tag, bài liên quan, góp ý, copy link, ảnh và bảng 100%, typography;
-  ghi evidence và chạy audit:presentation. Dùng trước lần ghi CMS đầu tiên của
-  một website và trước khi xin duyệt xuất bản.
+  Kiểm một bài hiển thị đúng trên website so với một bài mẫu: desktop và mobile,
+  breadcrumb, chuyên mục, tác giả, mục lục, tag, bài liên quan, ảnh và bảng rộng
+  100%, typography, link và nút; ghi evidence và kết luận đạt/chưa đạt. Dùng sau
+  khi lưu nháp hoặc đăng bài, khi bài mới trông khác bài cũ, hoặc trước khi xin
+  duyệt xuất bản. Chỉ cần URL công khai hoặc URL xem trước.
 user-invocable: true
-argument-hint: "<URL bài chuẩn> <URL nháp/preview>"
+argument-hint: "<URL bài cần kiểm> [URL bài mẫu]"
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   category: qa
 ---
 
-# Kiểm trình bày toàn trang
+# Kiểm hiển thị toàn trang
 
-Hướng dẫn đầy đủ: `docs/WEBSITE-PRESENTATION-WORKFLOW.md`. HTTP 200 hay bài đạt `audit:content` không thay được bước này.
+HTTP 200 hay bài đạt kiểm cấu trúc không thay được bước này. Kết quả ghi thành `page-check` (mẫu ở `references/artifacts.md`).
 
-## 1. Lập hợp đồng cho website
+## Đầu vào — dùng cái nào có
 
-Chọn một bài đã xuất bản đúng chuẩn. Đọc HTML, CSS, JavaScript và renderer của nó; nếu có, so cả bài nhập cũ và bài tạo mới vì hai đường render có thể khác nhau. Ghi trong private workspace: origin, URL mẫu, hash template/CSS, breakpoint, component và trường CMS tương ứng, hành vi sanitizer, quy tắc ảnh/link. Renderer đổi thì học lại.
+| Có gì | Làm thế nào |
+| --- | --- |
+| URL bài cần kiểm | Bắt buộc (bài đã đăng hoặc link xem trước) |
+| URL bài mẫu | Nếu không có, chọn một bài đã đăng cùng loại trên website và báo người dùng |
+| Trình duyệt điều khiển được | Kiểm thật ở hai chiều rộng và bấm thử |
+| Không có trình duyệt | Đọc HTML/CSS, liệt kê điểm cần người dùng tự xem, ghi "chưa kiểm hiển thị thật" |
 
-Component cần có trên bài blog: breadcrumb, link chuyên mục, title/chapeau, byline và hồ sơ tác giả, mục lục/sidebar, tag, bài liên quan, góp ý, copy link, header/footer, media. Chỉ bỏ khi website không có hoặc người dùng đã chốt.
+## 1. Học bài mẫu
 
-## 2. Chuẩn bị đúng nơi nhận
+Ghi các thành phần bài mẫu có: breadcrumb, link chuyên mục, title/chapeau, tác giả và trang tác giả, mục lục/sidebar, tag, bài liên quan, góp ý, nút copy link, header/footer, ảnh, bảng. Ghi font, cỡ chữ, độ đậm, giãn dòng của title, chapeau, thân bài, heading. Bài nhập cũ và bài tạo mới có thể dùng hai cách hiển thị khác nhau: nếu có cả hai, so cả hai.
 
-- Body editor của CMS: `content.html` chỉ chứa thân bài và ảnh/caption; title, excerpt, tác giả, chuyên mục, tag, cover, SEO là trường riêng.
-- Không dán cả `html/head/body`, menu, script, form vào body editor.
+## 2. So bài cần kiểm
 
-## 3. Kiểm bản render
+1. Mở ở desktop (≥1.024 px) và mobile (≤480 px), ghi chiều rộng thật.
+2. Đối chiếu từng thành phần và typography với bài mẫu. Ảnh và bảng rộng 100%, không tràn ngang; cuộn tới ảnh tải chậm để xác nhận ảnh hiện.
+3. Bấm link chuyên mục, tác giả, tag và xem trang đích; bấm mục lục, xem heading có bị header che không; bấm copy và xem kết quả. Chỉ thấy thông báo thì không ghi đã xác nhận clipboard. Không gửi form góp ý thật.
+4. Ghi từng mục: đạt / lỗi / chưa kiểm, kèm mô tả.
 
-1. Lưu nháp, đọc lại record. Render bằng renderer thật; preview tĩnh tắt script phải ghi rõ giới hạn.
-2. So với bài chuẩn ở desktop (≥1.024 px) và mobile (≤480 px), ghi chiều rộng thật: font, cỡ, weight, line-height, sidebar, breadcrumb, mục lục, tag, tác giả, bài liên quan, góp ý, copy, ảnh và bảng rộng 100%, không tràn ngang. Cuộn tới ảnh lazy để xác nhận tải.
-3. Bấm link chuyên mục/tác giả/tag và đọc trang đích; bấm mục lục, kiểm heading không bị header che; bấm copy và quan sát kết quả. Chỉ thấy toast thì không ghi đã xác minh clipboard. Không gửi form góp ý thật.
-4. Ghi evidence rồi chạy:
+Thành phần chỉ được coi là "không cần" khi website không có hoặc người dùng đã quyết định bỏ.
 
-```bash
-npm run audit:presentation -- <policy.json> <evidence.json>
-```
+## 3. Kết luận
 
-Định dạng policy/evidence: `core-engine/src/editorial/presentation.ts`. Trường thiếu hoặc chưa kiểm sẽ chặn pass. Công cụ chỉ kiểm dữ liệu evidence; nó không tự mở trình duyệt và không cấp quyền xuất bản.
+- Còn lỗi hoặc mục chưa kiểm → chưa đạt, chưa xin duyệt xuất bản.
+- Lỗi do khung trang của website (thiếu thành phần ở mọi bài mới) thì sửa nội dung bài không giải quyết được: báo người dùng, cần người có quyền sửa giao diện.
 
-## 4. Sau khi xuất bản
+Có bản clone repo `seo-tool-autonomie` thì có thể ghi evidence theo định dạng của công cụ và chạy `npm run audit:presentation -- <policy.json> <evidence.json>`; công cụ chỉ kiểm dữ liệu evidence, không tự mở trình duyệt.
 
-Đọc lại trang công khai, archive và ảnh với cùng artifact. Lỗi thì giữ receipt và bản khôi phục rồi sửa; không đánh dấu hoàn tất chỉ vì trang trả 200.
+Sau khi xuất bản, kiểm lại bản công khai một lần nữa.

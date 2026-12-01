@@ -1,0 +1,24 @@
+# Bản đồ skill SeoNomie
+
+Mỗi skill dùng được một mình. Khi cài cả bộ, chúng nối với nhau qua file kết quả (`artifacts.md`). Người mới chỉ cần nói việc muốn làm; skill `seonomie` sẽ chọn skill phù hợp.
+
+| Muốn làm | Skill | Đầu vào tối thiểu | Đầu ra |
+| --- | --- | --- | --- |
+| Nghiên cứu một từ khóa, xem có nên viết, trùng bài nào | `seonomie-keyword-research` | Từ khóa | `keyword-report` |
+| Viết bài mới (kèm brief) | `seonomie-content-write` | Từ khóa hoặc brief | `content-brief`, `draft` |
+| Chọn và đặt tên ảnh, ghi nguồn | `seonomie-media` | Chủ đề bài hoặc `draft` | `media-manifest` |
+| Đưa bài lên website (file, CMS, bridge) | `seonomie-publish` | `draft` hoặc bài có sẵn | `publish-package` |
+| Kiểm bài hiển thị đúng trên website | `seonomie-presentation` | URL bài nháp/đã đăng + URL bài mẫu | `page-check` |
+| Làm trọn quy trình từ một từ khóa | `seonomie` | Từ khóa + website | Tất cả các file trên |
+
+Sẽ thêm ở đợt sau: `seonomie-seo-plan` (lộ trình nội dung, cluster), `seonomie-onpage-audit` (rà on-page một URL), `seonomie-content-audit` (chấm và đề xuất sửa bài có sẵn).
+
+Technical SEO, off-page, backlink: bộ `claude-seo`.
+
+## Ba điểm duyệt khi chạy trọn quy trình
+
+1. **Chiến lược** sau `keyword-report`: người dùng chọn phương án.
+2. **Nội dung và ảnh** sau `draft` + `media-manifest`.
+3. **Xuất bản** sau `publish-package` + `page-check`: người có quyền xuất bản trong CMS.
+
+Khi chạy riêng một skill, điểm duyệt nằm ở cuối skill đó: trả kết quả và dừng, không tự chạy skill tiếp theo nếu người dùng không yêu cầu.

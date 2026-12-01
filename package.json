@@ -17,7 +17,9 @@
     "audit:presentation": "node scripts/audit-presentation.mjs",
     "cms:cloud": "node scripts/cms-cloud.mjs",
     "test:cms-php": "php tests/fixtures/bridge-contract.php && php -l extensions/cms-http/php/seonomie.php",
-    "check:source": "node scripts/check-source.mjs"
+    "check:source": "node scripts/check-source.mjs",
+    "skills:sync": "node scripts/sync-skill-references.mjs",
+    "skills:check": "node scripts/sync-skill-references.mjs --check"
   },
   "devDependencies": { "@types/node": "24.19.4", "typescript": "7.0.2" }
 }

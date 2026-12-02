@@ -908,7 +908,6 @@ seo-tool-autonomie/
 ├── SECURITY.md
 ├── LICENSE
 ├── .gitignore
-├── .env.example
 ├── docs/
 │   ├── architecture/
 │   ├── installation/

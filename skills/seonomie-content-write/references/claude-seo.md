@@ -4,14 +4,16 @@
 
 SeoNomie lo nội dung tiếng Việt: kế hoạch nội dung, nghiên cứu từ khóa, viết, audit nội dung và on-page, ảnh, đưa bài lên CMS, và kế hoạch off-page xoay quanh nội dung. Phần cần dữ liệu đo đạc hoặc kỹ thuật sâu do bộ `claude-seo` làm.
 
-Cài (một lần, trong Claude Code):
+Chỉ trong Claude Code, cài một lần bằng các lệnh dưới đây:
 
 ```text
 /plugin marketplace add reonica/claude-seo
 /plugin install claude-seo@agricidaniel-claude-seo
 ```
 
-Kiểm đã cài hay chưa bằng cách xem skill `seo-backlinks`, `seo-google`… có trong danh sách skill hiện có không. Chưa cài thì nói với người dùng phần nào cần `claude-seo`, đưa lệnh cài, rồi làm tiếp phần định tính của SeoNomie; **không giả vờ đã có số liệu**.
+Trong ChatGPT/Codex, không chạy các lệnh cài dành riêng cho Claude Code ở trên. Chỉ dùng skill/công cụ tương ứng khi thực sự có trong phiên; có thể nhận file xuất hoặc dùng kết nối dữ liệu tương đương đã được cấp quyền. Không tự cài thêm bộ claude-seo chỉ để hoàn thành một việc độc lập của SeoNomie.
+
+Kiểm đã cài hay chưa bằng cách xem skill `seo-backlinks`, `seo-google`… có trong danh sách skill hiện có không. Chưa cài thì nói với người dùng phần nào cần `claude-seo`, chỉ đưa lệnh cài nếu người dùng đang dùng Claude Code; ở môi trường khác đề xuất nguồn/file dữ liệu phù hợp, rồi làm tiếp phần định tính của SeoNomie; **không giả vờ đã có số liệu**.
 
 ## Khi nào chuyển sang claude-seo
 

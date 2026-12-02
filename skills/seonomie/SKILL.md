@@ -25,6 +25,8 @@ Tài liệu đi kèm trong thư mục `references/` của skill này:
 - `data-sources.md`: nguồn số liệu và cách đưa vào.
 - `claude-seo.md`: khi nào chuyển sang bộ claude-seo.
 
+Cả bộ là tập khả năng để chọn theo dự án, không phải danh sách bắt buộc chạy đủ. Chỉ đọc và dùng skill/tài liệu cần cho yêu cầu hiện tại; chỉ áp quy trình trọn gói khi người dùng giao trọn quy trình. Trong plugin, host có thể thêm namespace vào tên skill (ví dụ `seonomie:seonomie-content-write`); tìm skill tương ứng trong danh sách thực tế.
+
 ## 1. Hiểu người dùng cần gì
 
 Nếu người dùng chưa nói rõ, hỏi **một câu**: muốn lên kế hoạch nội dung, nghiên cứu từ khóa, viết bài mới, rà on-page một trang, audit chất lượng bài cũ, lên kế hoạch off-page/backlink, chuẩn bị ảnh, đưa bài lên website, kiểm bài trên website, hay làm trọn từ một từ khóa? Kèm một dòng giải thích cho từng lựa chọn, lấy từ `skill-map.md`.

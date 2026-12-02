@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "seonomie",
+  "version": "0.5.0",
+  "description": "SeoNomie: bộ skill nội dung SEO tiếng Việt — kế hoạch nội dung, nghiên cứu từ khóa, viết bài, audit on-page và nội dung, kế hoạch off-page, ảnh, đưa bài lên CMS, kiểm trang. Mỗi skill dùng riêng được; ghép lại thành quy trình có ba điểm duyệt.",
+  "author": {
+    "name": "Reonica",
+    "url": "https://github.com/reonica"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/reonica/seo-tool-autonomie",
+  "repository": "https://github.com/reonica/seo-tool-autonomie",
+  "keywords": [
+    "seo",
+    "vietnamese",
+    "content",
+    "editorial",
+    "cms",
+    "topic-cluster",
+    "media"
+  ]
+}

@@ -38,7 +38,21 @@ Không cần là chủ website: skill tự hạ về mức truy cập người d
 
 **Chỉ dùng một skill:** chép thư mục skill đó, ví dụ `skills/seonomie-content-write/`, vào `~/.claude/skills/` (dùng cho mọi dự án) hoặc `.claude/skills/` của một dự án. Mỗi thư mục đã có sẵn `references/` nên chạy được một mình.
 
-**Codex:** mở repo này, Codex đọc `.agents/skills/seonomie` và được chuyển sang `skills/`.
+**ChatGPT/Codex:** dùng chung 10 skill trong `skills/`, không phải gọi đủ cả bộ cho mỗi việc. Manifest portable ở `plugin.json`; cấu hình Claude trong `.claude-plugin/` giữ riêng. Mở repo bằng Codex vẫn có lối vào `.agents/skills/seonomie`.
+
+Cài local bằng gói chỉ gồm manifest, skill, references và license (không cài trực tiếp cả working tree có dữ liệu riêng):
+
+```bash
+npm run plugin:pack
+codex plugin marketplace add ./dist/openai-plugin-marketplace
+codex plugin add seonomie@reonica-seonomie
+```
+
+Sau khi cài, mở chat/phiên mới và chọn skill SeoNomie trong danh sách thực tế; Codex có thể hiển thị namespace như `seonomie:seonomie-keyword-research`. Khi cập nhật, chạy lại `plugin:pack` và `codex plugin add seonomie@reonica-seonomie` để làm mới bản cài; kiểm phiên bản và nội dung cache, mở phiên mới. Nếu marketplace cùng tên đã đăng ký từ đường dẫn khác, dùng `codex plugin marketplace list` để kiểm và đổi nguồn trước.
+
+Marketplace OpenAI cho bản clone sạch nằm ở `.agents/plugins/marketplace.json`. Chỉ sau khi các file mới được push, người khác mới có thể cài bản GitHub tương ứng. Cài local không tự đưa plugin lên danh mục công khai hoặc ChatGPT web/mobile. Xem [hướng dẫn và kết quả kiểm](docs/OPENAI-PLUGIN.md).
+
+**Blogger:** skill `seonomie-publish` dùng kênh `cms-ui` khi phiên có trình duyệt điều khiển được, người dùng đã đăng nhập và có quyền. Không bắt buộc nối CMS bridge/MCP. Nếu phiên không có công cụ hoặc quyền đó thì xuất gói bàn giao.
 
 **Sửa skill:** tài liệu dùng chung nằm ở `shared/references/`; sửa ở đó rồi chạy `npm run skills:sync` để chép vào từng skill (`npm test` báo lỗi nếu bản chép lệch).
 

@@ -39,6 +39,8 @@ Tạo thư mục gói:
 
 ## Kênh `cms-ui` (mức 2, có trình duyệt)
 
+Blogger có thể dùng trực tiếp kênh này nếu phiên hiện tại có công cụ điều khiển trình duyệt và người dùng đã đăng nhập, có quyền sửa blog. Không yêu cầu cài bridge hoặc MCP chỉ để lưu nháp qua giao diện. Việc cài plugin không tự cấp công cụ trình duyệt, phiên đăng nhập hay quyền CMS.
+
 Mở trình soạn thảo CMS bằng phiên đăng nhập của người dùng (agent không nhập mật khẩu), dán thân bài vào ô nội dung và từng trường metadata vào đúng ô, lưu **nháp**. Mở lại bài đã lưu: CMS có thể bỏ class/style hoặc đổi tên ảnh, ghi các khác biệt.
 
 ## Kênh `cms-bridge` (mức 2 khi bridge đã bật)

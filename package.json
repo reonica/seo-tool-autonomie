@@ -5,8 +5,14 @@
   "license": "MIT",
   "type": "module",
   "description": "SeoNomie local content operations foundation",
-  "engines": { "node": ">=24.22.1 <25" },
-  "workspaces": ["core-engine", "extensions/demo-runner", "extensions/cms-http"],
+  "engines": {
+    "node": ">=24.22.1 <25"
+  },
+  "workspaces": [
+    "core-engine",
+    "extensions/demo-runner",
+    "extensions/cms-http"
+  ],
   "scripts": {
     "build": "tsc -b",
     "typecheck": "tsc -b --pretty false",
@@ -21,7 +27,11 @@
     "check:source": "node scripts/check-source.mjs",
     "skills:sync": "node scripts/sync-skill-references.mjs",
     "skills:check": "node scripts/sync-skill-references.mjs --check",
+    "skills:pack": "node scripts/pack-skills.mjs",
     "plugin:pack": "node scripts/pack-openai-plugin.mjs"
   },
-  "devDependencies": { "@types/node": "24.19.4", "typescript": "7.0.2" }
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "typescript": "7.0.2"
+  }
 }

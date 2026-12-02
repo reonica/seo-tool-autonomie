@@ -38,6 +38,8 @@ Không cần là chủ website: skill tự hạ về mức truy cập người d
 
 **Chỉ dùng một skill:** chép thư mục skill đó, ví dụ `skills/seonomie-content-write/`, vào `~/.claude/skills/` (dùng cho mọi dự án) hoặc `.claude/skills/` của một dự án. Mỗi thư mục đã có sẵn `references/` nên chạy được một mình.
 
+**claude.ai (chat trên web và điện thoại):** claude.ai không đọc plugin cài trong Claude Code. Chạy `npm run skills:pack` để tạo một file zip cho mỗi skill trong `dist/claude-ai-skills/`, rồi tải từng file lên mục Skills trong phần cài đặt của claude.ai. Trên claude.ai skill chạy ở mức truy cập 0–1: nghiên cứu, viết, audit, xuất gói file; không lưu nháp vào CMS.
+
 **ChatGPT/Codex:** dùng chung 10 skill trong `skills/`, không phải gọi đủ cả bộ cho mỗi việc. Manifest portable ở `plugin.json`; cấu hình Claude trong `.claude-plugin/` giữ riêng. Mở repo bằng Codex vẫn có lối vào `.agents/skills/seonomie`.
 
 Cài local bằng gói chỉ gồm manifest, skill, references và license (không cài trực tiếp cả working tree có dữ liệu riêng):

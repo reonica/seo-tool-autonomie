@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync, existsSync } from 'node:fs';
+import { readdirSync, readFileSync, existsSync, mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -58,4 +59,20 @@ test('a policy with only domain and keywords uses the default editorial standard
   const report = auditEditorial(`# Tiêu đề\n\n${words}\n`, { domain: 'https://example.com', primaryKeyword: 'mẫu thử', secondaryKeywords: ['nội dung khác'] });
   assert.equal(report.status, 'FAIL');
   assert.ok(report.findings.some(f => /WORD|LENGTH/i.test(f.code)), JSON.stringify(report.findings.map(f => f.code)));
+});
+
+test('claude.ai packages drop Claude Code-only frontmatter keys and keep the rest', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'sn-pack-'));
+  try {
+    execFileSync(process.execPath, [join(root, 'scripts', 'pack-skills.mjs'), dir], { stdio: 'pipe' });
+    for (const skill of skills) {
+      const md = execFileSync('unzip', ['-p', join(dir, `${skill}.zip`), `${skill}/SKILL.md`], { encoding: 'utf8' });
+      const fm = frontmatter(md);
+      assert.equal(fm.match(/^name: (.+)$/m)?.[1], skill);
+      assert.doesNotMatch(fm, /^(user-invocable|argument-hint):/m);
+      assert.match(fm, /^license: MIT$/m);
+      const list = execFileSync('unzip', ['-Z1', join(dir, `${skill}.zip`)], { encoding: 'utf8' });
+      for (const name of shared) assert.ok(list.includes(`${skill}/references/${name}`), `${skill}.zip lacks ${name}`);
+    }
+  } finally { rmSync(dir, { recursive: true, force: true }); }
 });
